@@ -71,7 +71,7 @@
       "name": "21k Gold Heritage Coin Frame Pin",
       "featured": true,
       "karat": 21,
-      "outOfStock": false,
+      "outOfStock": true,
       "isDynamic": true,
       "marginPercent": 11,
       "weight": "16.55",
