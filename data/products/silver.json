@@ -1,6 +1,23 @@
 {
   "products_list": [
     {
+      "purity": "Stainless Steel",
+      "color": "Silver",
+      "laborPerGram": 0,
+      "taxable": true,
+      "name": "Stainless Steel Mens Bracelet 8 inch",
+      "featured": true,
+      "karat": "",
+      "outOfStock": false,
+      "fixedPrice": 150,
+      "isDynamic": false,
+      "marginPercent": 0,
+      "id": "SBr6",
+      "image": "assets/stainless-steel-bracelet.png",
+      "description": "Stainless Steel Men's Bracelet\nA bold, modern bracelet that's built to last. Made from high-quality stainless steel, it has a clean, masculine look and works for both everyday wear and special occasions.\n\nStainless steel won't rust, tarnish or fade, so the bracelet keeps its shine with very little care. It's a reliable accessory that stays polished through daily wear.\n\nFeatures\nMaterial: Premium stainless steel\nDurability: Resists rust, tarnish and corrosion\nComfort: Hypoallergenic and safe for sensitive skin\nClasp: Secure, easy-to-use clasp\nFinish: Polished for a lasting shine\nWhy You'll Love It\nTough enough to wear every day\nLooks good with casual or formal outfits\nNeeds very little care\nA great gift for birthdays, holidays or any occasion\nCare Instructions\nWipe with a soft cloth to keep it shining. Avoid harsh chemicals, and store it in a dry place when you're not wearing it.",
+      "category": "bracelets"
+    },
+    {
       "purity": "0.925",
       "color": "Silver",
       "laborPerGram": 0,
