@@ -935,7 +935,7 @@
       "name": "21k Gold Heritage Dangling Earrings",
       "featured": true,
       "karat": 21,
-      "outOfStock": false,
+      "outOfStock": true,
       "isDynamic": true,
       "marginPercent": 11,
       "weight": "8.9",
@@ -1611,7 +1611,7 @@
       "isDynamic": true,
       "marginPercent": 11,
       "weight": "2.85",
-      "id": "E101",
+      "id": "SE1",
       "image": "assets/earrings 18k  3 tone 2.85.PNG",
       "description": "Elevate your elegance with these luxurious 18k Tri-Color Gold Heritage Earrings. Masterfully crafted with impeccable quality and intricate detailing, these premium gold earrings offer a timeless design perfect for any special occasion.",
       "category": "earrings"
@@ -1627,7 +1627,7 @@
       "isDynamic": true,
       "marginPercent": 11,
       "weight": "7.20",
-      "id": "E102",
+      "id": "SE1",
       "image": "assets/earrings 18k two tone 7.20.PNG",
       "description": "Elevate your elegance with these luxurious 18k Two-Tone Gold Heritage Earrings. Masterfully crafted with impeccable quality and intricate detailing, these premium gold earrings offer a timeless design perfect for any special occasion.",
       "category": "earrings"
