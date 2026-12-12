@@ -198,6 +198,44 @@ function normalizeImageUrl(imgInput) {
 
 
 
+// SEO Helper: Dynamically update title, meta description, Open Graph, and canonical URL
+function updatePageSeo({ title, description, url, image }) {
+    if (title) {
+        document.title = title;
+        let ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', title);
+    }
+    if (description) {
+        const cleanDesc = String(description).replace(/\s+/g, ' ').trim().slice(0, 160);
+        let metaDesc = document.querySelector('meta[name="description"]');
+        if (!metaDesc) {
+            metaDesc = document.createElement('meta');
+            metaDesc.name = 'description';
+            document.head.appendChild(metaDesc);
+        }
+        metaDesc.setAttribute('content', cleanDesc);
+        let ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute('content', cleanDesc);
+    }
+    if (url) {
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+            canonical = document.createElement('link');
+            canonical.rel = 'canonical';
+            document.head.appendChild(canonical);
+        }
+        canonical.setAttribute('href', url);
+        let ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute('content', url);
+    }
+    if (image) {
+        let ogImg = document.querySelector('meta[property="og:image"]');
+        if (ogImg) ogImg.setAttribute('content', image);
+        let twImg = document.querySelector('meta[name="twitter:image"]');
+        if (twImg) twImg.setAttribute('content', image);
+    }
+}
+
 // Config: Map URL 'cat' to Product Data Properties
 const MATERIAL_MAP = {
     'yellow-gold': { filterField: 'color', filterValue: 'Yellow Gold', label: 'Yellow Gold' },
@@ -821,6 +859,17 @@ function addToCart(id) {
     
     // Open the Slide-out Cart Drawer sidebar immediately
     openCartDrawer();
+
+    // Meta Pixel AddToCart event (no-ops cleanly if Pixel ID not configured yet)
+    if (typeof window.alqudsTrack === 'function') {
+        window.alqudsTrack('AddToCart', {
+            content_ids: [String(product.id)],
+            content_name: product.name,
+            content_type: 'product',
+            value: (product.price || 0) * quantity,
+            currency: 'USD'
+        });
+    }
 }
 
 // Toast Notification Helper
@@ -1397,6 +1446,11 @@ function renderCatalog(reset = true) {
 
         if (isMaterialRoot) {
             if (title) title.innerText = pageLabel + ' Collections';
+            updatePageSeo({
+                title: `${pageLabel} Collections | Alquds Jewelry Bridgeview, IL`,
+                description: `Shop authentic ${pageLabel} collections at Alquds Jewelry in Bridgeview, IL with live spot pricing and insured US shipping.`,
+                url: `https://alqudsjewelry.com${window.location.pathname}`
+            });
             let catHTML = '';
 
             if (catParam === 'yellow-gold' || catParam === 'white-gold' || catParam === 'silver') {
@@ -1449,6 +1503,18 @@ function renderCatalog(reset = true) {
         }
 
         if (title) title.innerText = pageLabel;
+    }
+
+    // Dynamic SEO & Search tracking for catalog / subcategory views
+    updatePageSeo({
+        title: `${pageLabel} | Alquds Jewelry Bridgeview, IL`,
+        description: searchParam
+            ? `Browse search results for ${searchParam} at Alquds Jewelry in Bridgeview, IL.`
+            : `Explore authentic ${pageLabel} with live spot pricing and insured nationwide shipping from Alquds Jewelry in Bridgeview, IL.`,
+        url: `https://alqudsjewelry.com${window.location.pathname}`
+    });
+    if (reset && searchParam && typeof window.alqudsTrack === 'function') {
+        window.alqudsTrack('Search', { search_string: searchParam });
     }
 
     // Inject Ring Sizer, Necklace Sizer or Wrist Sizer link under catalog title (for mobile) and under price filter in the sidebar (for desktop)
@@ -1857,7 +1923,7 @@ function renderProductDetail() {
         return;
     }
 
-    document.title = `${product.name} - Alquds Jewelry`;
+    document.title = `${product.name} | Alquds Jewelry`;
     const breadCat = document.getElementById('breadcrumb-category');
     const breadProd = document.getElementById('breadcrumb-product');
     if (breadCat) {
@@ -2101,17 +2167,50 @@ function renderProductDetail() {
     
     const isDynamic = product.isDynamic !== false;
     
+    const rawCleanPath = product.image ? String(product.image).replace('/.netlify/images?url=', '') : '/assets/og-preview.png';
+    const cleanImgUrl = rawCleanPath.startsWith('http')
+        ? rawCleanPath
+        : 'https://alqudsjewelry.com' + (rawCleanPath.startsWith('/') ? rawCleanPath : '/' + rawCleanPath);
+    const schemaPrice = (product.price && product.price > 0) ? product.price : (pricingConfig ? calculatePrice(product, pricingConfig) : 0);
+    const canonicalProductUrl = `https://alqudsjewelry.com/product/${encodeURIComponent(product.id)}/`;
+    const seoDesc = product.description
+        ? `${product.name} (Item ${product.id}) — ${product.description}`
+        : `Shop ${product.name} (Item ${product.id}) at Alquds Jewelry in Bridgeview, IL. Authentic fine jewelry with live pricing and insured US shipping.`;
+
+    updatePageSeo({
+        title: `${product.name} | Alquds Jewelry`,
+        description: seoDesc,
+        url: canonicalProductUrl,
+        image: cleanImgUrl
+    });
+
+    if (typeof window.alqudsTrack === 'function') {
+        window.alqudsTrack('ViewContent', {
+            content_ids: [String(product.id)],
+            content_name: product.name,
+            content_type: 'product',
+            value: schemaPrice,
+            currency: 'USD'
+        });
+    }
+
     const jsonLd = {
         "@context": "https://schema.org/",
         "@type": "Product",
         "name": product.name,
-        "image": product.image ? ("https://alqudsjewelry.com" + product.image.replace('/.netlify/images?url=', '')) : "",
-        "description": product.description || "Premium Middle Eastern Gold Jewelry",
+        "sku": String(product.id),
+        "brand": {
+            "@type": "Brand",
+            "name": "Alquds Jewelry"
+        },
+        "image": cleanImgUrl,
+        "description": String(product.description || "Premium Middle Eastern Gold Jewelry at Alquds Jewelry in Bridgeview, IL.").replace(/\s+/g, ' ').trim(),
         "offers": {
             "@type": "Offer",
-            "url": window.location.href,
+            "url": canonicalProductUrl,
             "priceCurrency": "USD",
-            "price": product.price || 0,
+            "price": schemaPrice,
+            "itemCondition": "https://schema.org/NewCondition",
             "availability": isOutOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"
         }
     };
