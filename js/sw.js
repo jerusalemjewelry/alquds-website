@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v6'; // Bumped version for silver card label fix
+const STATIC_CACHE_NAME = 'alquds-static-v7'; // Bumped version for SEO + Meta Pixel updates
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
@@ -17,6 +17,7 @@ const PRECACHE_ASSETS = [
   '/contact-success.html',
   '/css/style.css',
   '/js/app-v3.js',
+  '/js/meta-pixel.js',
   '/js/checkout.js',
   '/favicon.ico',
   '/assets/logo.png',
@@ -76,7 +77,8 @@ self.addEventListener('fetch', (event) => {
     requestUrl.origin !== self.location.origin ||
     event.request.method !== 'GET' ||
     requestUrl.pathname.includes('/admin/') ||
-    requestUrl.pathname.includes('/.netlify/')
+    requestUrl.pathname.includes('/.netlify/') ||
+    requestUrl.pathname.endsWith('.xml')
   ) {
     return; // Fallback to network directly
   }
