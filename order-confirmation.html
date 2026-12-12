@@ -46,7 +46,9 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Order Confirmed - Alquds Jewelry</title>
+    <script src="/js/meta-pixel.js" defer></script>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -379,6 +381,16 @@
                     })
                 }).catch(err => console.error("Email trigger failed from redirect", err));
 
+                // Fire Meta Pixel Purchase event once per order
+                if (typeof window.alqudsTrack === 'function') {
+                    window.alqudsTrack('Purchase', {
+                        value: parseFloat(checkoutDetails.totalPaid) || 0,
+                        currency: 'USD',
+                        content_type: 'product',
+                        content_ids: (checkoutDetails.cart || []).map(i => String(i.id))
+                    });
+                }
+
                 // Clear storage
                 localStorage.removeItem('alquds_checkout_details');
                 localStorage.removeItem('alquds_cart');
@@ -407,6 +419,15 @@
                 const floatTotal = parseFloat(totalPaid);
                 if (!isNaN(floatTotal)) {
                     document.getElementById('total-paid').innerText = '$' + floatTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    const trackedKey = 'alquds_pixel_tracked_' + (orderId || floatTotal);
+                    if (typeof window.alqudsTrack === 'function' && !sessionStorage.getItem(trackedKey)) {
+                        sessionStorage.setItem(trackedKey, '1');
+                        window.alqudsTrack('Purchase', {
+                            value: floatTotal,
+                            currency: 'USD',
+                            content_type: 'product'
+                        });
+                    }
                 }
             }
 
