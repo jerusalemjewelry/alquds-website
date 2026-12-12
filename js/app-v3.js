@@ -1148,16 +1148,26 @@ function parseWooUrl() {
 }
 
 function setActiveNavLink() {
-    const currentPath = window.location.pathname;
+    const currentPath = window.location.pathname.toLowerCase();
     const { cat: category } = parseWooUrl();
     const navLinks = document.querySelectorAll('.nav-link');
 
+    const catHrefMap = {
+        'yellow-gold': '/yellow-gold-jewelry/',
+        'white-gold': '/white-gold-jewelry/',
+        'silver': '/silver-jewelry/',
+        'diamonds': '/diamond-jewelry/',
+        'coins-bullions': '/coins-bullions/'
+    };
+
     navLinks.forEach(link => {
         link.classList.remove('active');
-        const href = link.getAttribute('href');
-        if (category && href.includes(`cat=${category}`)) {
+        const href = (link.getAttribute('href') || '').toLowerCase();
+        if (category && (href.includes(`cat=${category}`) || href === catHrefMap[category])) {
             link.classList.add('active');
-        } else if ((currentPath.endsWith('index.html') || currentPath === '/') && href === 'index.html') {
+        } else if ((currentPath.endsWith('index.html') || currentPath === '/') && (href === 'index.html' || href === '/')) {
+            link.classList.add('active');
+        } else if (href && href !== 'index.html' && href !== '/' && currentPath.startsWith(href.replace(/\/$/, ''))) {
             link.classList.add('active');
         }
     });
@@ -1321,7 +1331,7 @@ function renderCatalog(reset = true) {
         if (priceContainer) {
             priceContainer.insertAdjacentHTML('afterend', `
                 <div id="sidebar-karat-filter" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
-                    <h3 style="color: white; font-size: 1rem; margin-bottom: 20px; font-weight: normal; border-bottom: 1px solid #333; padding-bottom: 10px;">Filter by Karat</h3>
+                    <h3 style="color: var(--color-gold); font-size: 1rem; margin-bottom: 20px; font-weight: normal; border-bottom: 1px solid #333; padding-bottom: 10px;">Filter by Karat</h3>
                     <div style="display: flex; flex-direction: column; gap: 12px; padding: 5px 0;">
                         <label class="karat-filter-label" style="display: flex; align-items: center; gap: 10px; color: #ccc; cursor: pointer; font-size: 0.95rem; font-family: var(--font-body);">
                             <input type="checkbox" value="22" class="karat-filter-checkbox">
