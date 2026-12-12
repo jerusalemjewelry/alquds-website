@@ -8,7 +8,7 @@
 //    Search, AddToCart, InitiateCheckout, and Purchase!
 
 (function () {
-    const META_PIXEL_ID = ''; // <-- Paste your Meta Pixel ID here when ready
+    const META_PIXEL_ID = '980070891642155'; // Alquds Jewelry Meta Pixel ID
 
     // Safe no-op helper when Pixel ID is not yet set
     window.alqudsTrack = function (eventName, params) {
