@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v7'; // Bumped version for SEO + Meta Pixel updates
+const STATIC_CACHE_NAME = 'alquds-static-v8'; // Bumped version for royal gold theme polish
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
