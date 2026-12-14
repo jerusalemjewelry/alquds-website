@@ -215,7 +215,7 @@
       "name": "21k Gold Heritage Chain - 2mm Wheat Style (22 inches)",
       "featured": true,
       "karat": 21,
-      "outOfStock": false,
+      "outOfStock": true,
       "isDynamic": true,
       "marginPercent": 0,
       "weight": "3.90",
