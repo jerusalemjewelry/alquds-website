@@ -489,7 +489,7 @@ function renderCheckout(cart) {
                 const generatedInvoiceId = 'INV-' + Math.floor(100000 + Math.random() * 900000);
 
                 return actions.order.create({
-                    intent: 'CAPTURE',
+                    intent: 'AUTHORIZE',
                     application_context: {
                         shipping_preference: 'SET_PROVIDED_ADDRESS',
                         user_action: 'PAY_NOW'
@@ -527,10 +527,10 @@ function renderCheckout(cart) {
                 });
             },
             onApprove: function (data, actions) {
-                return actions.order.capture().then(function (details) {
-                    console.log('PayPal Payment Completed:', details);
-                    const captureObj = details.purchase_units?.[0]?.payments?.captures?.[0];
-                    const orderId = captureObj?.id || details.id || Math.floor(100000 + Math.random() * 900000);
+                return actions.order.authorize().then(function (details) {
+                    console.log('PayPal Payment Authorized (Pending Capture):', details);
+                    const authObj = details.purchase_units?.[0]?.payments?.authorizations?.[0];
+                    const orderId = authObj?.id || details.id || Math.floor(100000 + Math.random() * 900000);
                     const checkoutData = getCheckoutData();
 
                     const currentCust = saveCustomerInfo();
@@ -548,7 +548,7 @@ function renderCheckout(cart) {
                         id: orderId,
                         orderId: details.id,
                         method: 'PayPal/Credit Card',
-                        status: 'Completed',
+                        status: 'Authorized (Pending Capture)',
                         details: details
                     }));
 
@@ -609,4 +609,212 @@ function renderCheckout(cart) {
 
     // Run the integration on initial load
     window.forcePayPalRefresh();
+
+    // --- PAYPAL APPLE PAY INTEGRATION (Authorize & Capture -> Accept / Void in PayPal) ---
+    async function initPayPalApplePay() {
+        const section = document.getElementById('applepay-section');
+        const btnContainer = document.getElementById('applepay-button-container');
+        if (!section || !btnContainer) return;
+
+        if (!window.ApplePaySession || !window.ApplePaySession.canMakePayments()) return;
+        if (!window.paypal || typeof window.paypal.Applepay !== 'function') return;
+
+        try {
+            const applepay = window.paypal.Applepay();
+            const applepayConfig = await applepay.config();
+            if (!applepayConfig || !applepayConfig.isEligible) return;
+
+            btnContainer.innerHTML = '<apple-pay-button id="alquds-apple-pay-btn" buttonstyle="black" type="buy" locale="en" style="--apple-pay-button-width: 100%; --apple-pay-button-height: 48px; --apple-pay-button-border-radius: 6px; display: block; cursor: pointer;"></apple-pay-button>';
+            section.style.display = 'block';
+
+            const applePayBtn = document.getElementById('alquds-apple-pay-btn');
+            if (!applePayBtn) return;
+
+            applePayBtn.addEventListener('click', function () {
+                saveCustomerInfo();
+                const form = document.getElementById('checkout-form');
+                const policyAgreement = document.getElementById('policy-agreement');
+                if (form && !form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+                if (policyAgreement && !policyAgreement.checked) {
+                    policyAgreement.reportValidity();
+                    return;
+                }
+
+                const checkoutData = getCheckoutData();
+                const cust = saveCustomerInfo();
+
+                const paymentRequest = {
+                    countryCode: applepayConfig.countryCode || 'US',
+                    currencyCode: applepayConfig.currencyCode || 'USD',
+                    merchantCapabilities: applepayConfig.merchantCapabilities || ['supports3DS'],
+                    supportedNetworks: applepayConfig.supportedNetworks || ['visa', 'masterCard', 'amex', 'discover'],
+                    requiredBillingContactFields: ['name', 'postalAddress'],
+                    total: {
+                        label: 'Alquds Jewelry',
+                        amount: checkoutData.exactGrandTotal,
+                        type: 'final'
+                    }
+                };
+
+                const session = new window.ApplePaySession(4, paymentRequest);
+
+                session.onvalidatemerchant = function (event) {
+                    applepay.validateMerchant({
+                        validationUrl: event.validationURL,
+                        displayName: 'Alquds Jewelry'
+                    }).then(function (validateResult) {
+                        session.completeMerchantValidation(validateResult.merchantSession);
+                    }).catch(function (err) {
+                        console.error('Apple Pay merchant validation failed:', err);
+                        session.abort();
+                    });
+                };
+
+                session.onpaymentauthorized = async function (event) {
+                    try {
+                        const firstName = cust.firstName || document.querySelector('input[name="firstName"]')?.value || '';
+                        const lastName = cust.lastName || document.querySelector('input[name="lastName"]')?.value || '';
+                        const email = cust.email || document.querySelector('input[name="email"]')?.value || '';
+                        const address = cust.address || document.querySelector('input[name="address"]')?.value || '';
+                        const city = cust.city || document.querySelector('input[name="city"]')?.value || '';
+                        const zip = cust.zip || document.querySelector('input[name="zip"]')?.value || '';
+                        const stateVal = cust.state || document.querySelector('select[name="state"]')?.value || '';
+                        const countryVal = cust.country || document.querySelector('select[name="country"]')?.value || 'US';
+
+                        const cleanState = (stateVal && stateVal !== 'OTHER' && stateVal.length === 2) ? stateVal.toUpperCase() : 'IL';
+                        const cleanCountry = (countryVal && countryVal !== 'OTHER' && countryVal.length === 2) ? countryVal.toUpperCase() : 'US';
+                        const summaryDesc = checkoutData.paypalItems.map(i => i.name + ' (' + i.sku + ')').join(', ').substring(0, 120) || 'Jewelry Purchase';
+                        const primarySku = checkoutData.paypalItems[0]?.sku || 'JEWELRY-1';
+                        const generatedInvoiceId = 'INV-' + Math.floor(100000 + Math.random() * 900000);
+
+                        const createRes = await fetch('/.netlify/functions/paypal-create-order', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                application_context: {
+                                    shipping_preference: 'SET_PROVIDED_ADDRESS'
+                                },
+                                purchase_units: [{
+                                    invoice_id: generatedInvoiceId,
+                                    custom_id: primarySku,
+                                    description: summaryDesc,
+                                    amount: {
+                                        currency_code: 'USD',
+                                        value: checkoutData.exactGrandTotal,
+                                        breakdown: {
+                                            item_total: { currency_code: 'USD', value: checkoutData.itemTotalNum.toFixed(2) },
+                                            shipping: { currency_code: 'USD', value: checkoutData.shippingNum.toFixed(2) },
+                                            tax_total: { currency_code: 'USD', value: checkoutData.taxNum.toFixed(2) },
+                                            handling: { currency_code: 'USD', value: checkoutData.handlingNum.toFixed(2) }
+                                        }
+                                    },
+                                    items: checkoutData.paypalItems,
+                                    shipping: {
+                                        name: { full_name: (firstName + ' ' + lastName).trim() || 'Customer' },
+                                        address: {
+                                            address_line_1: address || '123 Main St',
+                                            admin_area_2: city || 'Bridgeview',
+                                            admin_area_1: cleanState,
+                                            postal_code: zip ? zip.replace(/[^0-9]/g, '') : '60455',
+                                            country_code: cleanCountry
+                                        }
+                                    }
+                                }]
+                            })
+                        });
+
+                        const createdOrder = await createRes.json();
+                        if (!createRes.ok || !createdOrder.id) {
+                            throw new Error(createdOrder.error || 'Could not create Apple Pay order.');
+                        }
+
+                        await applepay.confirmOrder({
+                            orderId: createdOrder.id,
+                            token: event.payment.token,
+                            billingContact: event.payment.billingContact
+                        });
+
+                        const authRes = await fetch('/.netlify/functions/paypal-authorize-order', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ orderId: createdOrder.id })
+                        });
+                        const authData = await authRes.json();
+                        if (!authRes.ok) {
+                            throw new Error(authData.error || 'Could not authorize Apple Pay order.');
+                        }
+
+                        const orderId = authData.authorizationId || createdOrder.id;
+                        session.completePayment(window.ApplePaySession.STATUS_SUCCESS);
+
+                        const finalName = (firstName + ' ' + lastName).trim() || 'Valued Customer';
+                        const finalEmail = email || 'jerusalemjewelry@yahoo.com';
+
+                        localStorage.setItem('alquds_latest_order', JSON.stringify({
+                            id: orderId,
+                            orderId: createdOrder.id,
+                            method: 'Apple Pay (PayPal)',
+                            status: 'Authorized (Pending Capture)',
+                            details: authData.details
+                        }));
+
+                        const emailPayload = {
+                            customerEmail: finalEmail,
+                            customerName: finalName,
+                            orderNumber: orderId,
+                            paymentMethod: 'Apple Pay (PayPal)',
+                            subtotal: checkoutData.itemTotalNum.toFixed(2),
+                            shippingCost: checkoutData.shippingNum.toFixed(2),
+                            taxAmount: checkoutData.taxNum.toFixed(2),
+                            handlingFee: checkoutData.handlingNum.toFixed(2),
+                            total: checkoutData.exactGrandTotal,
+                            cartItems: checkoutData.cart,
+                            shippingAddress: {
+                                name: finalName,
+                                address: address,
+                                city: city,
+                                state: stateVal,
+                                zip: zip,
+                                country: countryVal,
+                                phone: cust.phone || 'Not provided'
+                            }
+                        };
+
+                        localStorage.setItem('alquds_latest_email_payload', JSON.stringify(emailPayload));
+
+                        fetch('/.netlify/functions/send-order-email', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            keepalive: true,
+                            body: JSON.stringify(emailPayload)
+                        }).then(r => r.ok ? r.json() : null).then(resData => {
+                            if (resData && (resData.customerEmailSent || resData.adminEmailSent)) {
+                                localStorage.setItem('alquds_email_sent_' + orderId, 'true');
+                            }
+                        }).catch(() => {}).finally(() => {
+                            localStorage.removeItem('alquds_cart');
+                            window.location.href = '/order-confirmation.html?id=' + encodeURIComponent(orderId) + '&total=' + encodeURIComponent(emailPayload.total) + '&method=Apple%20Pay';
+                        });
+                    } catch (err) {
+                        console.error('Apple Pay authorization failed:', err);
+                        session.completePayment(window.ApplePaySession.STATUS_FAILURE);
+                        alert('Apple Pay Error: ' + (err.message || 'Could not authorize payment. Please try PayPal or another card.'));
+                    }
+                };
+
+                session.oncancel = function () {
+                    console.log('Apple Pay session cancelled by user.');
+                };
+
+                session.begin();
+            });
+        } catch (err) {
+            console.log('Apple Pay not available on this device/domain yet:', err);
+        }
+    }
+
+    initPayPalApplePay();
 }
