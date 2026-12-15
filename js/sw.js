@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v8'; // Bumped version for royal gold theme polish
+const STATIC_CACHE_NAME = 'alquds-static-v10'; // Bumped version for PayPal Apple Pay + Authorize & Capture
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
@@ -78,6 +78,7 @@ self.addEventListener('fetch', (event) => {
     event.request.method !== 'GET' ||
     requestUrl.pathname.includes('/admin/') ||
     requestUrl.pathname.includes('/.netlify/') ||
+    requestUrl.pathname.includes('/.well-known/') ||
     requestUrl.pathname.endsWith('.xml')
   ) {
     return; // Fallback to network directly
