@@ -1,6 +1,25 @@
 {
   "products_list": [
     {
+      "purity": "0",
+      "color": "Yellow Gold",
+      "laborPerGram": 0,
+      "taxable": true,
+      "name": "test",
+      "featured": true,
+      "karat": 21,
+      "outOfStock": false,
+      "thickness": "0",
+      "fixedPrice": 1,
+      "isDynamic": false,
+      "marginPercent": 0,
+      "weight": "0",
+      "id": "Cp1",
+      "image": "assets/placeholder.png",
+      "description": "test ",
+      "category": "christian-pendants"
+    },
+    {
       "purity": "0.925",
       "color": "Silver",
       "laborPerGram": 0,
