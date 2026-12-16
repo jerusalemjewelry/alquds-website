@@ -1607,7 +1607,7 @@
       "name": "21k Gold Heritage Pendant ",
       "featured": true,
       "karat": 21,
-      "outOfStock": false,
+      "outOfStock": true,
       "isDynamic": true,
       "marginPercent": 15,
       "weight": "4.95",
