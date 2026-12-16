@@ -373,6 +373,153 @@
             letter-spacing: 1px;
         }
 
+        /* Luxury Apple Pay Announcement Graphic Banner */
+        .apple-pay-showcase {
+            position: relative;
+            margin: 45px auto 55px;
+            padding: 28px 36px;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at 18% 50%, rgba(212, 175, 55, 0.16), transparent 55%),
+                radial-gradient(circle at 85% 50%, rgba(212, 175, 55, 0.08), transparent 50%),
+                linear-gradient(135deg, #080808 0%, #151107 52%, #090909 100%);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            overflow: hidden;
+        }
+
+        .apple-pay-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-gold-light), var(--color-gold), transparent);
+            animation: shimmer 5s infinite;
+        }
+
+        .apple-pay-emblem-wrap {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            z-index: 1;
+        }
+
+        .apple-pay-pill-graphic {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 126px;
+            height: 64px;
+            padding: 0 22px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #1b1b1d 0%, #050505 100%);
+            border: 1.5px solid var(--color-gold);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 22px rgba(212, 175, 55, 0.28);
+            color: #ffffff;
+            font-size: 2.75rem;
+            line-height: 1;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .apple-pay-showcase:hover .apple-pay-pill-graphic {
+            transform: scale(1.04);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 30px rgba(212, 175, 55, 0.45);
+        }
+
+        .apple-pay-eyebrow {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+            color: var(--color-gold-light);
+            margin-bottom: 6px;
+        }
+
+        .apple-pay-heading {
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            font-size: 1.85rem;
+            line-height: 1.2;
+            margin: 0 0 6px 0;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        .apple-pay-subtext {
+            color: #d4d4d8;
+            font-size: 0.95rem;
+            margin: 0;
+            max-width: 540px;
+            line-height: 1.5;
+        }
+
+        .apple-pay-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .apple-pay-methods-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(212, 175, 55, 0.85);
+            font-size: 1.35rem;
+        }
+
+        .apple-pay-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 6px;
+            border: 1px solid var(--color-gold);
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--color-gold);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .apple-pay-cta:hover {
+            background: var(--color-gold);
+            color: #050505;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+        }
+
+        @media (max-width: 820px) {
+            .apple-pay-showcase {
+                flex-direction: column;
+                text-align: center;
+                padding: 26px 20px;
+                margin: 30px 15px 40px;
+                gap: 20px;
+            }
+            .apple-pay-emblem-wrap {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .apple-pay-heading {
+                font-size: 1.55rem;
+            }
+            .apple-pay-actions {
+                align-items: center;
+            }
+        }
+
         /* Hero Background Slideshow */
         .hero {
             position: relative;
@@ -691,6 +838,36 @@
 
     <!-- Categories Highlight -->
     <!-- About Us / Welcome Section Removed (Moved to Hero) -->
+
+    <!-- Luxury Apple Pay Announcement Graphic -->
+    <section class="container scroll-reveal" style="padding: 10px 20px 0;">
+        <div class="apple-pay-showcase">
+            <div class="apple-pay-emblem-wrap">
+                <div class="apple-pay-pill-graphic" aria-label="Apple Pay">
+                    <i class="fa-brands fa-apple-pay"></i>
+                </div>
+                <div>
+                    <span class="apple-pay-eyebrow">&#10022; Express Checkout Now Live &#10022;</span>
+                    <h2 class="apple-pay-heading">We Now Accept Apple Pay</h2>
+                    <p class="apple-pay-subtext">
+                        Enjoy fast, secure one-tap checkout with Face ID or Touch ID on iPhone, iPad &amp; Mac — alongside PayPal, major cards &amp; Zelle.
+                    </p>
+                </div>
+            </div>
+            <div class="apple-pay-actions">
+                <a href="/yellow-gold-jewelry/" class="apple-pay-cta">
+                    Shop Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <div class="apple-pay-methods-row" aria-label="Accepted payment methods">
+                    <i class="fa-brands fa-apple-pay" title="Apple Pay"></i>
+                    <i class="fa-brands fa-paypal" title="PayPal"></i>
+                    <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                    <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fa-brands fa-cc-amex" title="American Express"></i>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Featured Products (Dynamic) -->
     <section class="container scroll-reveal" style="padding-bottom: 80px;">
