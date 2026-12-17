@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v12'; // Bumped version for Diamonds subcategories
+const STATIC_CACHE_NAME = 'alquds-static-v13'; // Bumped version for Phase 1 AI SEO & FAQ upgrade
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
