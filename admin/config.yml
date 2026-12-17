@@ -56,7 +56,7 @@ collections:
             fields:
               - {label: "Name", name: "name", widget: "string"}
               - {label: "ID", name: "id", widget: "string"}
-              - {label: "Color / Material", name: "color", widget: "select", options: ["Yellow Gold", "White Gold", "Silver"], default: "Yellow Gold"}
+              - {label: "Color / Material", name: "color", widget: "select", options: ["Yellow Gold", "White Gold", "Silver", "Diamonds"], default: "Yellow Gold"}
               - label: "Category"
                 name: "category"
                 widget: "select"
@@ -210,7 +210,40 @@ collections:
       - name: "diamonds"
         label: "Diamonds"
         file: "data/products/diamonds.json"
-        fields: *product_fields
+        fields:
+          - label: "Products List"
+            name: "products_list"
+            widget: "list"
+            add_to_top: true
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.name}} [{{fields.id}}]"
+            fields:
+              - {label: "Name", name: "name", widget: "string"}
+              - {label: "ID", name: "id", widget: "string"}
+              - {label: "Color / Material", name: "color", widget: "select", options: ["Diamonds"], default: "Diamonds", hidden: true}
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - {label: "Rings", value: "rings"}
+                  - {label: "Necklaces", value: "necklaces"}
+                  - {label: "Earrings", value: "earrings"}
+                  - {label: "Bracelets", value: "bracelets"}
+                default: "rings"
+              - {label: "Karat (Optional, e.g. 18 or 14)", name: "karat", widget: "number", default: 18, required: false}
+              - {label: "Carat Weight (Optional, e.g. 1.50 ct)", name: "caratWeight", widget: "string", required: false}
+              - {label: "Weight in Grams (Optional)", name: "weight", widget: "string", required: false}
+              - {label: "Margin Percentage (%)", name: "marginPercent", widget: "number", default: 0, required: false}
+              - {label: "Labor Charge Per Gram ($)", name: "laborPerGram", widget: "number", default: 0, required: false}
+              - {label: "Image", name: "image", widget: "image"}
+              - {label: "Additional Images", name: "additionalImages", widget: "list", field: {label: "Image", name: "image_url", widget: "image"}, required: false}
+              - {label: "Dynamic Pricing?", name: "isDynamic", widget: "boolean", default: false}
+              - {label: "Fixed Price ($)", name: "fixedPrice", widget: "number", required: false}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Featured?", name: "featured", widget: "boolean", default: true}
+              - {label: "Taxable", name: "taxable", widget: "boolean", default: true, required: false}
+              - {label: "Out of Stock?", name: "outOfStock", widget: "boolean", default: false}
 
       - name: "coins-bullions"
         label: "Coins & Bullions"

@@ -190,6 +190,9 @@
                     if (valText.includes('necklace sets')) {
                         return 'necklaces';
                     }
+                    if (getCollectionFilename() === 'diamonds' && valText.includes('necklaces')) {
+                        return 'necklaces';
+                    }
                     if (valText.includes('long-necklaces') || valText.includes('necklaces')) {
                         return 'long-necklaces';
                     }
@@ -214,6 +217,8 @@
             }
 
             function getSelectedColor(container) {
+                if (getCollectionFilename() === 'diamonds') return 'Diamonds';
+
                 // Find any element containing the text label "Color / Material"
                 const label = Array.from(container.querySelectorAll('label, span, div'))
                     .find(el => el.textContent.trim().toUpperCase() === 'COLOR / MATERIAL');
@@ -225,6 +230,7 @@
                     }
                     
                     const text = label.parentElement ? label.parentElement.textContent.toLowerCase() : '';
+                    if (text.includes('diamond')) return 'Diamonds';
                     if (text.includes('white gold')) return 'White Gold';
                     if (text.includes('silver')) return 'Silver';
                     if (text.includes('yellow gold')) return 'Yellow Gold';
@@ -235,6 +241,7 @@
             function getMaterialPrefix(color) {
                 if (!color) return '';
                 const c = color.toLowerCase();
+                if (c.includes('diamond')) return 'D';
                 if (c.includes('white gold')) return 'Wg';
                 if (c.includes('silver')) return 'S';
                 return ''; // No prefix for Yellow Gold
@@ -244,6 +251,7 @@
                 const hash = window.location.hash || '';
                 if (hash.includes('white-gold')) return 'white-gold';
                 if (hash.includes('silver')) return 'silver';
+                if (hash.includes('diamonds')) return 'diamonds';
                 
                 const match = hash.match(/entries\/([a-zA-Z0-9_-]+)/);
                 if (match && match[1]) {
@@ -255,7 +263,7 @@
             function autoGenerateId(category, idInput, color) {
                 if (!category || document.activeElement === idInput) return;
                 const materialPrefix = getMaterialPrefix(color);
-                const categoryPrefix = PREFIX_MAP[category] || '';
+                const categoryPrefix = (materialPrefix === 'D' && category === 'necklaces') ? 'N' : (PREFIX_MAP[category] || '');
                 const prefix = materialPrefix + categoryPrefix;
                 
                 // 1. Scan the current page inputs first to find the max ID for this prefix (covers unsaved edits)
@@ -353,7 +361,7 @@
                             const color = getSelectedColor(itemContainer);
                             if (category) {
                                 const materialPrefix = getMaterialPrefix(color);
-                                const categoryPrefix = PREFIX_MAP[category] || '';
+                                const categoryPrefix = (materialPrefix === 'D' && category === 'necklaces') ? 'N' : (PREFIX_MAP[category] || '');
                                 const prefix = materialPrefix + categoryPrefix;
                                 
                                 const currentVal = idInput.value.trim();
