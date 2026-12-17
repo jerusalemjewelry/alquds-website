@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v11'; // Bumped version for homepage Apple Pay showcase banner
+const STATIC_CACHE_NAME = 'alquds-static-v12'; // Bumped version for Diamonds subcategories
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 

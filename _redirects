@@ -164,6 +164,22 @@ https://alquds-webstite.netlify.app/* https://alqudsjewelry.com/:splat 301!
 /diamond-jewelry/ /catalog.html?cat=diamonds 200
 /diamonds /catalog.html?cat=diamonds 200
 /diamonds/ /catalog.html?cat=diamonds 200
+/product-category/diamonds-rings /catalog.html?cat=diamonds&sub=rings 200
+/product-category/diamonds-rings/ /catalog.html?cat=diamonds&sub=rings 200
+/product-category/diamonds-necklaces /catalog.html?cat=diamonds&sub=necklaces 200
+/product-category/diamonds-necklaces/ /catalog.html?cat=diamonds&sub=necklaces 200
+/product-category/diamonds-earrings /catalog.html?cat=diamonds&sub=earrings 200
+/product-category/diamonds-earrings/ /catalog.html?cat=diamonds&sub=earrings 200
+/product-category/diamonds-bracelets /catalog.html?cat=diamonds&sub=bracelets 200
+/product-category/diamonds-bracelets/ /catalog.html?cat=diamonds&sub=bracelets 200
+/product-category/diamond-rings /catalog.html?cat=diamonds&sub=rings 200
+/product-category/diamond-rings/ /catalog.html?cat=diamonds&sub=rings 200
+/product-category/diamond-necklaces /catalog.html?cat=diamonds&sub=necklaces 200
+/product-category/diamond-necklaces/ /catalog.html?cat=diamonds&sub=necklaces 200
+/product-category/diamond-earrings /catalog.html?cat=diamonds&sub=earrings 200
+/product-category/diamond-earrings/ /catalog.html?cat=diamonds&sub=earrings 200
+/product-category/diamond-bracelets /catalog.html?cat=diamonds&sub=bracelets 200
+/product-category/diamond-bracelets/ /catalog.html?cat=diamonds&sub=bracelets 200
 /coins-bullions /catalog.html?cat=coins-bullions 200
 /coins-bullions/ /catalog.html?cat=coins-bullions 200
 
