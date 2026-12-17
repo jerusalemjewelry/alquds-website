@@ -36,6 +36,9 @@ function escapeXml(str) {
 }
 
 function cleanImageUrl(rawUrl) {
+    if (rawUrl && typeof rawUrl === 'object') {
+        rawUrl = rawUrl.image_url || rawUrl.image || rawUrl.url || '';
+    }
     if (!rawUrl || typeof rawUrl !== 'string') return '';
     let url = rawUrl.trim();
     if (!url) return '';
@@ -106,7 +109,12 @@ const today = new Date().toISOString().split('T')[0];
 
 // 1. Build clean, deduplicated sitemap URLs
 const urls = [
-    { loc: `${DOMAIN}/`, changefreq: 'daily', priority: '1.0' },
+    {
+        loc: `${DOMAIN}/`,
+        changefreq: 'daily',
+        priority: '1.0',
+        images: [{ loc: `${DOMAIN}/assets/og-preview.png`, title: 'Alquds Jewelry (Jerusalem Jewelry) — 21K & 18K Middle Eastern Gold in Bridgeview, IL' }]
+    },
     { loc: `${DOMAIN}/yellow-gold-jewelry/`, changefreq: 'daily', priority: '0.9' },
     { loc: `${DOMAIN}/white-gold-jewelry/`, changefreq: 'daily', priority: '0.9' },
     { loc: `${DOMAIN}/silver-jewelry/`, changefreq: 'daily', priority: '0.9' },
@@ -131,7 +139,13 @@ SILVER_CATS.forEach(cat => {
     urls.push({ loc: `${DOMAIN}/product-category/silver-${cat}/`, changefreq: 'daily', priority: '0.8' });
 });
 DIAMOND_CATS.forEach(cat => {
-    urls.push({ loc: `${DOMAIN}/product-category/diamonds-${cat}/`, changefreq: 'daily', priority: '0.8' });
+    const label = cat.charAt(0).toUpperCase() + cat.slice(1);
+    urls.push({
+        loc: `${DOMAIN}/product-category/diamonds-${cat}/`,
+        changefreq: 'daily',
+        priority: '0.8',
+        images: [{ loc: `${DOMAIN}/assets/cat_dm_${cat}.jpg`, title: `Diamond ${label} — Alquds Jewelry` }]
+    });
 });
 
 // Read all products (read-only) and deduplicate by ID
@@ -154,15 +168,8 @@ if (fs.existsSync(DATA_DIR)) {
                 seenProductIds.add(idKey);
 
                 const productUrl = `${DOMAIN}/product/${encodeURIComponent(cleanId)}/`;
-                urls.push({
-                    loc: productUrl,
-                    changefreq: 'weekly',
-                    priority: '0.7'
-                });
-
                 const price = calculatePrice(product, pricingConfig);
                 const mainImg = cleanImageUrl(product.image);
-                if (!product.name || !mainImg || !price || price <= 0) return;
 
                 const addArr = Array.isArray(product.additionalImages)
                     ? product.additionalImages
@@ -171,6 +178,24 @@ if (fs.existsSync(DATA_DIR)) {
                     .map(cleanImageUrl)
                     .filter(img => img && img !== mainImg)
                     .slice(0, 10);
+
+                const sitemapImages = [];
+                if (mainImg) {
+                    const imgTitle = product.name ? `${String(product.name).trim()} — Alquds Jewelry` : `Alquds Jewelry Item ${cleanId}`;
+                    sitemapImages.push({ loc: mainImg, title: imgTitle });
+                    additionalImgs.slice(0, 3).forEach(img => {
+                        sitemapImages.push({ loc: img, title: imgTitle });
+                    });
+                }
+
+                urls.push({
+                    loc: productUrl,
+                    changefreq: 'weekly',
+                    priority: '0.7',
+                    images: sitemapImages
+                });
+
+                if (!product.name || !mainImg || !price || price <= 0) return;
 
                 const rawDesc = product.description
                     ? String(product.description).replace(/\s+/g, ' ').trim()
@@ -196,15 +221,27 @@ if (fs.existsSync(DATA_DIR)) {
     });
 }
 
-// Write sitemap.xml
+// Write sitemap.xml (with official Image Sitemap tags for Google Images & Bing/ChatGPT Image Search)
+let totalSitemapImages = 0;
 let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-sitemapXml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+sitemapXml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
 urls.forEach(u => {
     sitemapXml += `  <url>\n`;
     sitemapXml += `    <loc>${escapeXml(u.loc)}</loc>\n`;
     sitemapXml += `    <lastmod>${today}</lastmod>\n`;
     sitemapXml += `    <changefreq>${u.changefreq}</changefreq>\n`;
     sitemapXml += `    <priority>${u.priority}</priority>\n`;
+    if (Array.isArray(u.images) && u.images.length > 0) {
+        u.images.forEach(img => {
+            totalSitemapImages++;
+            sitemapXml += `    <image:image>\n`;
+            sitemapXml += `      <image:loc>${escapeXml(img.loc)}</image:loc>\n`;
+            if (img.title) {
+                sitemapXml += `      <image:title>${escapeXml(img.title)}</image:title>\n`;
+            }
+            sitemapXml += `    </image:image>\n`;
+        });
+    }
     sitemapXml += `  </url>\n`;
 });
 sitemapXml += `</urlset>\n`;
@@ -245,4 +282,4 @@ feedXml += `</rss>\n`;
 
 fs.writeFileSync(path.join(ROOT_DIR, 'google-shopping.xml'), feedXml, 'utf8');
 
-console.log(`Generated sitemap.xml (${urls.length} URLs) and google-shopping.xml (${feedItems.length} products)!`);
+console.log(`Generated sitemap.xml (${urls.length} URLs, ${totalSitemapImages} images) and google-shopping.xml (${feedItems.length} products)!`);
