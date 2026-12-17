@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html>
 
 <head>
         <script>
@@ -44,1182 +44,353 @@
             };
         })();
     </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alquds Jewelry (Jerusalem Jewelry) | Premium Middle Eastern Gold in Bridgeview, IL</title>
-    <meta name="description" content="Jerusalem Jewelry (Alquds Jewelry) in Bridgeview, IL. Discover our luxury collection of 21k, 18k Gold, Custom Nameplates, and Diamonds in the Chicago area.">
-
-    <!-- Netlify Identity Widget -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-
-    <!-- Preload Critical Images -->
-    <link rel="preload" as="image" href="/.netlify/images?url=/assets/logo.png">
-    <link rel="preload" as="image" href="/.netlify/images?url=/assets/jerusalem-bg.jpg">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
-        rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="/css/style.css">
-
-    <!-- Icons & Favicons -->
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-ring.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-ring.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-ring.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Open Graph & Google Search Preview Images -->
-    <meta property="og:site_name" content="Alquds Jewelry">
-    <meta property="og:title" content="Alquds Jewelry (Jerusalem Jewelry) | Premium Middle Eastern Gold">
-    <meta property="og:description" content="Jerusalem Jewelry (Alquds Jewelry) in Bridgeview, IL. Discover our luxury collection of 21k, 18k Gold, Custom Nameplates, and Diamonds.">
-    <meta property="og:image" content="https://alqudsjewelry.com/assets/og-preview.png">
-    <meta property="og:image:secure_url" content="https://alqudsjewelry.com/assets/og-preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Alquds Jewelry Logo">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://alqudsjewelry.com">
-    <link rel="canonical" href="https://alqudsjewelry.com/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://alqudsjewelry.com/assets/og-preview.png">
-
-    <!-- Meta Pixel Tracking (activates once Pixel ID is added in /js/meta-pixel.js) -->
-    <script src="/js/meta-pixel.js" defer></script>
-
-    <style>
-        /* Live Metal Prices Ticker - Scrolling Marquee Animation */
-        .metal-ticker {
-            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-            border-bottom: 1px solid var(--color-gold);
-            padding: 12px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .metal-ticker::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% {
-                left: -100%;
-            }
-
-            100% {
-                left: 100%;
-            }
-        }
-
-        .metal-prices-wrapper {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-        }
-
-        .metal-prices {
-            display: flex;
-            gap: 80px;
-            white-space: nowrap;
-            animation: scrollMarquee 25s linear infinite;
-        }
-
-        @keyframes scrollMarquee {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        .metal-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .metal-label {
-            color: var(--color-gold);
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-
-        .metal-price {
-            color: white;
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .metal-change {
-            font-size: 0.8rem;
-            padding: 2px 8px;
-            border-radius: 3px;
-            font-weight: 600;
-        }
-
-        .metal-change.up {
-            color: #00ff88;
-            background: rgba(0, 255, 136, 0.1);
-        }
-
-        .metal-change.down {
-            color: #ff4444;
-            background: rgba(255, 68, 68, 0.1);
-        }
-
-        /* Scroll Reveal Animations */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .scroll-reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Enhanced Hero */
-        .hero-enhanced {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-enhanced::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
-            z-index: 1;
-        }
-
-        .floating-particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .particle {
-            position: absolute;
-            background: var(--color-gold);
-            opacity: 0.3;
-            border-radius: 50%;
-            animation: float 15s infinite;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0) translateX(0);
-            }
-
-            25% {
-                transform: translateY(-30px) translateX(20px);
-            }
-
-            50% {
-                transform: translateY(-60px) translateX(-20px);
-            }
-
-            75% {
-                transform: translateY(-30px) translateX(10px);
-            }
-        }
-
-        /* WhatsApp Float Button */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #25D366;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-            z-index: 999;
-            cursor: pointer;
-            transition: transform 0.3s;
-            animation: pulse 2s infinite;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-            }
-
-            50% {
-                box-shadow: 0 4px 30px rgba(37, 211, 102, 0.7);
-            }
-        }
-
-        .whatsapp-float i {
-            color: white;
-            font-size: 1.8rem;
-        }
-
-        /* Testimonials */
-        .testimonial-card {
-            background: var(--color-dark-gray);
-            border: 1px solid var(--color-gray);
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-gold);
-            border-color: var(--color-gold);
-        }
-
-        .testimonial-stars {
-            color: var(--color-gold);
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-
-        .testimonial-text {
-            color: var(--color-text-muted);
-            font-style: italic;
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        .testimonial-author {
-            color: var(--color-gold);
-            font-weight: 600;
-        }
-
-        /* Trust Badges */
-        .trust-badges {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin: 40px 0;
-            flex-wrap: wrap;
-        }
-
-        .trust-badge {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .trust-badge i {
-            font-size: 2.5rem;
-            color: var(--color-gold);
-        }
-
-        .trust-badge-text strong {
-            color: var(--color-gold);
-        }
-
-        .trust-badge-text {
-            color: var(--color-text-light);
-            font-size: 0.9rem;
-            text-align: center;
-        }
-
-        /* Interactive Text Animation */
-        .interactive-text {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            color: var(--color-text-light);
-            line-height: 1.6;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: default;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .interactive-text:hover {
-            color: var(--color-gold);
-            transform: scale(1.05);
-            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
-            letter-spacing: 1px;
-        }
-
-        /* Luxury Apple Pay Announcement Graphic Banner */
-        .apple-pay-showcase {
-            position: relative;
-            margin: 45px auto 55px;
-            padding: 28px 36px;
-            border-radius: 14px;
-            background:
-                radial-gradient(circle at 18% 50%, rgba(212, 175, 55, 0.16), transparent 55%),
-                radial-gradient(circle at 85% 50%, rgba(212, 175, 55, 0.08), transparent 50%),
-                linear-gradient(135deg, #080808 0%, #151107 52%, #090909 100%);
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.14);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 28px;
-            overflow: hidden;
-        }
-
-        .apple-pay-showcase::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--color-gold-light), var(--color-gold), transparent);
-            animation: shimmer 5s infinite;
-        }
-
-        .apple-pay-emblem-wrap {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            z-index: 1;
-        }
-
-        .apple-pay-pill-graphic {
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 126px;
-            height: 64px;
-            padding: 0 22px;
-            border-radius: 12px;
-            background: linear-gradient(180deg, #1b1b1d 0%, #050505 100%);
-            border: 1.5px solid var(--color-gold);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 22px rgba(212, 175, 55, 0.28);
-            color: #ffffff;
-            font-size: 2.75rem;
-            line-height: 1;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .apple-pay-showcase:hover .apple-pay-pill-graphic {
-            transform: scale(1.04);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 30px rgba(212, 175, 55, 0.45);
-        }
-
-        .apple-pay-eyebrow {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 2.4px;
-            text-transform: uppercase;
-            color: var(--color-gold-light);
-            margin-bottom: 6px;
-        }
-
-        .apple-pay-heading {
-            font-family: var(--font-heading);
-            color: var(--color-gold);
-            font-size: 1.85rem;
-            line-height: 1.2;
-            margin: 0 0 6px 0;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-        }
-
-        .apple-pay-subtext {
-            color: #d4d4d8;
-            font-size: 0.95rem;
-            margin: 0;
-            max-width: 540px;
-            line-height: 1.5;
-        }
-
-        .apple-pay-actions {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 12px;
-            z-index: 1;
-            flex-shrink: 0;
-        }
-
-        .apple-pay-methods-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: rgba(212, 175, 55, 0.85);
-            font-size: 1.35rem;
-        }
-
-        .apple-pay-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 22px;
-            border-radius: 6px;
-            border: 1px solid var(--color-gold);
-            background: rgba(212, 175, 55, 0.12);
-            color: var(--color-gold);
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .apple-pay-cta:hover {
-            background: var(--color-gold);
-            color: #050505;
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
-        }
-
-        @media (max-width: 820px) {
-            .apple-pay-showcase {
-                flex-direction: column;
-                text-align: center;
-                padding: 26px 20px;
-                margin: 30px 15px 40px;
-                gap: 20px;
-            }
-            .apple-pay-emblem-wrap {
-                flex-direction: column;
-                gap: 16px;
-            }
-            .apple-pay-heading {
-                font-size: 1.55rem;
-            }
-            .apple-pay-actions {
-                align-items: center;
-            }
-        }
-
-        /* Hero Background Slideshow */
-        .hero {
-            position: relative;
-            height: 80vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: #000;
-        }
-        .hero-bg-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            z-index: 1;
-            transition: opacity 1.5s ease-in-out;
-        }
-        .hero-bg-slide.active {
-            opacity: 1;
-            z-index: 2;
-        }
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(to top, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0.4) 100%);
-            z-index: 3;
-            pointer-events: none;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 4;
-            max-width: 800px;
-            width: 100%;
-            padding: 0 20px;
-        }
-
-        /* Hero Text Slideshow */
-        .hero-text-slider-container {
-            position: relative;
-            width: 100%;
-            margin-bottom: 30px;
-            min-height: 250px; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        @media (max-width: 768px) {
-            .hero-text-slider-container {
-                min-height: 340px;
-            }
-        }
-        .hero-text-slide {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 100%;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transform: translate(-50%, -35%);
-            transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), 
-                        transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), 
-                        visibility 0.8s;
-        }
-        .hero-text-slide.active {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transform: translate(-50%, -50%);
-        }
-    </style>
-    <meta name="google-site-verification" content="L4IoMkgAA_j-i-fe-LV3rJEXCVqn2kTAJqgFkRHPctQ" />
-    <!-- Structured Data for Local Business SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "JewelryStore",
-      "name": "Alquds Jewelry",
-      "alternateName": "Jerusalem Jewelry",
-      "logo": "https://alqudsjewelry.com/assets/logo.png",
-      "image": "https://alqudsjewelry.com/assets/og-preview.png",
-      "@id": "https://alqudsjewelry.com/",
-      "url": "https://alqudsjewelry.com/",
-      "telephone": "+1-708-233-9508",
-      "email": "Jerusalemjewelry@yahoo.com",
-      "priceRange": "$$-$$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "9070 S Harlem Ave",
-        "addressLocality": "Bridgeview",
-        "addressRegion": "IL",
-        "postalCode": "60455",
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 41.7288,
-        "longitude": -87.8000
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "10:30",
-          "closes": "18:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Saturday",
-          "opens": "10:30",
-          "closes": "18:00"
-        }
-      ],
-      "sameAs": [
-        "https://www.instagram.com/jerusalemjewelry/",
-        "https://www.tiktok.com/@jerusalemjewelryil",
-        "https://www.facebook.com/jerusalemjewelryIL/"
-      ]
-    }
-    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Manager</title>
 </head>
 
 <body>
-
-    <!-- Live Metal Prices Ticker -->
-    <div class="metal-ticker">
-        <div class="metal-prices-wrapper">
-            <div class="metal-prices" id="metal-prices-ticker">
-                <!-- First set -->
-                <div class="metal-item">
-                    <span class="metal-label">GOLD 24K:</span>
-                    <span class="metal-price price-gold">Loading...</span>
-                    <span class="metal-change change-gold">---</span>
-                </div>
-                <div class="metal-item">
-                    <span class="metal-label">SILVER:</span>
-                    <span class="metal-price price-silver">Loading...</span>
-                    <span class="metal-change change-silver">---</span>
-                </div>
-                <div class="metal-item">
-                    <span class="metal-label">PLATINUM:</span>
-                    <span class="metal-price price-platinum">Loading...</span>
-                    <span class="metal-change change-platinum">---</span>
-                </div>
-                <!-- Duplicate set 1 -->
-                <div class="metal-item">
-                    <span class="metal-label">GOLD 24K:</span>
-                    <span class="metal-price price-gold">Loading...</span>
-                    <span class="metal-change change-gold">---</span>
-                </div>
-                <div class="metal-item">
-                    <span class="metal-label">SILVER:</span>
-                    <span class="metal-price price-silver">Loading...</span>
-                    <span class="metal-change change-silver">---</span>
-                </div>
-                <div class="metal-item">
-                    <span class="metal-label">PLATINUM:</span>
-                    <span class="metal-price price-platinum">Loading...</span>
-                    <span class="metal-change change-platinum">---</span>
-                </div>
-                <!-- Market Timer -->
-                <div class="metal-item" id="market-timer-1">
-                    <span class="metal-label" id="market-status-label-1">MARKET:</span>
-                    <span class="metal-price" id="market-countdown-1">Calculating...</span>
-                </div>
-                <!-- Duplicate set 2 -->
-                <div class="metal-item">
-                    <span class="metal-label">GOLD 24K:</span>
-                    <span class="metal-price price-gold">Loading...</span>
-                    <span class="metal-change change-gold">---</span>
-                </div>
-                <div class="metal-item">
-                    <span class="metal-label">SILVER:</span>
-                    <span class="metal-price price-silver">Loading...</span>
-                    <span class="metal-change change-silver">---</span>
-                </div>
-                <div class="metal-item">
-                    <span class="metal-label">PLATINUM:</span>
-                    <span class="metal-price price-platinum">Loading...</span>
-                    <span class="metal-change change-platinum">---</span>
-                </div>
-                <!-- Market Timer Duplicate -->
-                <div class="metal-item" id="market-timer-2">
-                    <span class="metal-label" id="market-status-label-2">MARKET:</span>
-                    <span class="metal-price" id="market-countdown-2">Calculating...</span>
-                </div>
-            </div>
-        </div>
+    <!-- Security Gate for Admin -->
+    <div id="pin-gate" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#050505; z-index:999999; display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-family: 'Playfair Display', serif;">
+        <h2 style="color:#D4AF37; margin-bottom: 20px; font-size: 2.5rem; letter-spacing: 2px;">Admin Access</h2>
+        <p style="margin-bottom: 20px; font-family: 'Lato', sans-serif;">Please enter the Master PIN to access the CMS.</p>
+        <input type="password" id="pin-input" style="padding:15px; font-size:24px; text-align:center; letter-spacing:8px; border-radius:5px; border:1px solid #D4AF37; background:#121212; color:white; margin-bottom: 20px; width: 200px; outline: none;" maxlength="6" autofocus />
+        <button id="pin-submit" style="padding:10px 40px; font-size:18px; background:#D4AF37; color:black; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-family: 'Lato', sans-serif;">Unlock</button>
+        <p id="pin-error" style="color:#ff4c4c; margin-top:15px; display:none; font-family: 'Lato', sans-serif;">Incorrect PIN. This attempt has been logged.</p>
     </div>
 
-    <!-- Navigation -->
-    <header class="header-main">
-        <div class="container flex justify-between items-center">
-            <div class="logo">
-                <a href="index.html" class="text-gold"
-                    style="font-family: var(--font-heading); font-size: 1.8rem; letter-spacing: 1px; white-space: nowrap;">
-                    ALQUDS <span class="text-white">JEWELRY</span>
-                </a>
-            </div>
-
-            <nav class="hidden-mobile" style="white-space: nowrap;">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="/yellow-gold-jewelry/" class="nav-link">Yellow Gold</a>
-                <a href="/white-gold-jewelry/" class="nav-link">White Gold</a>
-                <a href="/silver-jewelry/" class="nav-link">Silver</a>
-                <a href="/diamond-jewelry/" class="nav-link">Diamonds</a>
-                <a href="/coins-bullions/" class="nav-link">Coins & Bullions</a>
-                <a href="/contact/" class="nav-link">Contact</a>
-            </nav>
-
-            <div class="header-actions flex gap-4 items-center">
-                <div class="flex items-center bg-white rounded overflow-hidden" style="padding: 1px 5px;">
-                    <input type="text" id="site-search" placeholder="Search..."
-                        onkeydown="if(event.key==='Enter') window.location.href='catalog.html?search='+this.value"
-                        style="border: none; outline: none; padding: 3px 5px; font-size: 0.8rem; color: #333; width: 110px;">
-                    <button
-                        onclick="window.location.href='catalog.html?search='+document.getElementById('site-search').value"
-                        class="text-gold" style="background: none; border: none; cursor: pointer; padding: 0 5px;">
-                        <i class="fa-solid fa-search" style="font-size: 0.8rem;"></i>
-                    </button>
-                </div>
-                <a href="cart.html" class="text-white relative">
-                    <i class="fa-solid fa-shopping-bag"></i>
-                    <span id="cart-count"
-                        style="position: absolute; top: -8px; right: -8px; background: var(--color-gold); color: black; font-size: 0.7rem; padding: 2px 5px; border-radius: 50%;">0</span>
-                </a>
-                <!-- Social Media Icons (Moved to Hero Section) -->
-                <!-- <div class="social-icons flex gap-4" ... > ... </div> -->
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <!-- Background Slides (Using only your actual store assets) -->
-        <div class="hero-bg-slide active" style="background-image: url('/.netlify/images?url=/assets/jerusalem-bg.jpg');"></div>
-        <div class="hero-bg-slide" style="background-image: url('/.netlify/images?url=/assets/hero_banner.png');"></div>
-        <div class="hero-bg-slide" style="background-image: url('/.netlify/images?url=/assets/map-bg.png');"></div>
-        <div class="hero-bg-slide" style="background-image: url('/.netlify/images?url=/assets/socials-bg.png');"></div>
-        
-        <!-- Global Dark Overlay -->
-        <div class="hero-overlay"></div>
-        
-        <!-- Fixed Content Container -->
-        <div class="hero-content">
-            <div class="hero-text-slider-container">
-                <!-- Text Slide 1 (Active) -->
-                <div class="hero-text-slide active">
-                    <h1 class="hero-title" style="margin-bottom: 20px;">Welcome to Alquds Jewelry</h1>
-                    <p class="hero-subtitle interactive-text"
-                        style="max-width: 900px; margin: 0 auto 30px auto; font-style: italic;">
-                        "Proudly family-owned for over 20 years. We invite you to explore our finest collection of 21k Middle
-                        Eastern heritage jewelry. Crafted with passion, from our family to yours."
-                    </p>
-                </div>
-                <!-- Text Slide 2 -->
-                <div class="hero-text-slide">
-                    <h1 class="hero-title" style="margin-bottom: 20px;">Our New & Enhanced Website</h1>
-                    <p class="hero-subtitle interactive-text"
-                        style="max-width: 900px; margin: 0 auto 30px auto; font-style: italic;">
-                        "Experience faster browsing, sequential product numbering, and our brand new slide-out shopping bag checkout process."
-                    </p>
-                </div>
-                <!-- Text Slide 3 -->
-                <div class="hero-text-slide">
-                    <h1 class="hero-title" style="margin-bottom: 20px;">Visit Our Showroom</h1>
-                    <p class="hero-subtitle interactive-text"
-                        style="max-width: 900px; margin: 0 auto 30px auto; font-style: italic;">
-                        "Come see us in person at 9070 S Harlem Ave, Bridgeview, IL 60455 to explore our finest 21k gold jewelry collections."
-                    </p>
-                </div>
-                <!-- Text Slide 4 -->
-                <div class="hero-text-slide">
-                    <h1 class="hero-title" style="margin-bottom: 20px;">Explore Our Socials</h1>
-                    <p class="hero-subtitle interactive-text"
-                        style="max-width: 900px; margin: 0 auto 30px auto; font-style: italic;">
-                        "Follow us on TikTok, Instagram, and Facebook to see our latest arrivals, custom designs, and behind-the-scenes store content in action!"
-                    </p>
-                </div>
-            </div>
-            <div class="flex justify-center gap-4">
-                <a href="/yellow-gold-jewelry/" class="btn btn-primary">Shop Collection</a>
-                <a href="/product-category/yellow-gold-name-plates/" class="btn">Custom Designs</a>
-            </div>
-
-            <!-- Social Media Icons (Centered below buttons) -->
-            <div class="flex justify-center gap-4 items-center" style="margin-top: 30px;">
-                <a href="https://www.tiktok.com/@jerusalemjewelryil?is_from_webapp=1&sender_device=pc" target="_blank"
-                    class="social-link social-tiktok" style="font-size: 1.2rem; width: 45px; height: 45px;">
-                    <i class="fa-brands fa-tiktok"></i>
-                </a>
-                <a href="https://www.instagram.com/jerusalemjewelry/" target="_blank"
-                    class="social-link social-instagram" style="font-size: 1.2rem; width: 45px; height: 45px;">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="https://www.facebook.com/share/17H2dcBhUd/?mibextid=wwXIfr" target="_blank"
-                    class="social-link social-facebook" style="font-size: 1.2rem; width: 45px; height: 45px;">
-                    <i class="fa-brands fa-facebook"></i>
-                </a>
-                <a href="tel:+17082339508" class="text-gold hover:text-white transition"
-                    style="margin-left: 10px; font-weight: bold; text-decoration: none; color: var(--color-gold);">
-                    <i class="fa-solid fa-phone"></i> +1 708-233-9508
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Categories Highlight -->
-    <!-- About Us / Welcome Section Removed (Moved to Hero) -->
-
-    <!-- Luxury Apple Pay Announcement Graphic -->
-    <section class="container scroll-reveal" style="padding: 10px 20px 0;">
-        <div class="apple-pay-showcase">
-            <div class="apple-pay-emblem-wrap">
-                <div class="apple-pay-pill-graphic" aria-label="Apple Pay">
-                    <i class="fa-brands fa-apple-pay"></i>
-                </div>
-                <div>
-                    <span class="apple-pay-eyebrow">&#10022; Express Checkout Now Live &#10022;</span>
-                    <h2 class="apple-pay-heading">We Now Accept Apple Pay</h2>
-                    <p class="apple-pay-subtext">
-                        Enjoy fast, secure one-tap checkout with Face ID or Touch ID on iPhone, iPad &amp; Mac — alongside PayPal, major cards &amp; Zelle.
-                    </p>
-                </div>
-            </div>
-            <div class="apple-pay-actions">
-                <a href="/yellow-gold-jewelry/" class="apple-pay-cta">
-                    Shop Now <i class="fa-solid fa-arrow-right"></i>
-                </a>
-                <div class="apple-pay-methods-row" aria-label="Accepted payment methods">
-                    <i class="fa-brands fa-apple-pay" title="Apple Pay"></i>
-                    <i class="fa-brands fa-paypal" title="PayPal"></i>
-                    <i class="fa-brands fa-cc-visa" title="Visa"></i>
-                    <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
-                    <i class="fa-brands fa-cc-amex" title="American Express"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Products (Dynamic) -->
-    <section class="container scroll-reveal" style="padding-bottom: 80px;">
-        <div class="text-center mb-5">
-            <h2>New Arrivals</h2>
-            <p class="text-muted">Handpicked luxury for the finest occasions.</p>
-        </div>
-
-        <div id="featured-products-grid" class="grid grid-cols-4">
-            <!-- JS will populate this -->
-            <p class="text-center text-white">Loading luxurious items...</p>
-        </div>
-    </section>
-
-    <!-- Trust Badges -->
-    <section class="container scroll-reveal" style="padding: 60px 20px;">
-        <div class="trust-badges">
-            <div class="trust-badge">
-                <i class="fa-solid fa-shield-halved"></i>
-                <div class="trust-badge-text">
-                    <strong>100% Authentic</strong><br>
-                    Certified Quality
-                </div>
-            </div>
-            <div class="trust-badge">
-                <i class="fa-solid fa-truck-fast"></i>
-                <div class="trust-badge-text">
-                    <strong>Insured Shipping</strong><br>
-                    Fast & Secure
-                </div>
-            </div>
-            <div class="trust-badge">
-                <i class="fa-solid fa-lock"></i>
-                <div class="trust-badge-text">
-                    <strong>Secure Payment</strong><br>
-                    SSL Encrypted
-                </div>
-            </div>
-            <div class="trust-badge">
-                <i class="fa-solid fa-rotate-left"></i>
-                <div class="trust-badge-text">
-                    <strong>7-Day Exchanges</strong><br>
-                    Must be unworn & undamaged
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Customer Testimonials -->
-    <section class="container scroll-reveal" style="padding: 60px 20px;">
-        <div class="text-center mb-5">
-            <h2>What Our Customers Say</h2>
-            <p class="text-muted">Join thousands of satisfied customers worldwide</p>
-        </div>
-
-        <div class="grid grid-cols-3" style="gap: 30px;">
-            <div class="testimonial-card">
-                <div class="testimonial-stars">★★★★★</div>
-                <p class="testimonial-text">
-                    "The craftsmanship is absolutely stunning. My custom nameplate necklace exceeded all expectations.
-                    Truly a family heirloom!"
-                </p>
-                <div class=testimonial-author>- Sarah M.</div>
-            </div>
-            <div class="testimonial-card">
-                <div class="testimonial-stars">★★★★★</div>
-                <p class="testimonial-text">
-                    "Best 21k gold prices I've found anywhere. The bangles are beautiful and the weight is perfect. Will
-                    definitely order again."
-                </p>
-                <div class=testimonial-author>- Ahmed K.</div>
-            </div>
-            <div class="testimonial-card">
-                <div class="testimonial-stars">★★★★★</div>
-                <p class="testimonial-text">
-                    "Fast shipping and amazing customer service! The diamond ring is gorgeous. My fiancée was over the
-                    moon!"
-                </p>
-                <div class=testimonial-author>- Michael R.</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/17089855310" target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container grid grid-cols-4">
-            <div class="footer-col" style="grid-column: span 1.5;">
-                <h3>ALQUDS <span class="text-white">JEWELRY</span></h3>
-                <p style="color: #aaa; font-size: 0.9rem; max-width: 300px;">
-                    Crafting memories in 21k Gold. Over 20 years of excellence in custom jewelry design and retail.
-                </p>
-                <div class="flex gap-4 mt-3">
-                    <a href="https://www.instagram.com/jerusalemjewelry/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-gold"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/share/17H2dcBhUd/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-gold"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://www.tiktok.com/@jerusalemjewelryil" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-gold"><i class="fa-brands fa-tiktok"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Collections</h4>
-                <ul>
-                    <li><a href="/yellow-gold-jewelry/" class="text-muted">21k Gold</a></li>
-                    <li><a href="/white-gold-jewelry/" class="text-muted">18k Gold</a></li>
-                    <li><a href="/diamond-jewelry/" class="text-muted">Diamond Jewelry</a></li>
-                    <li><a href="/product-category/yellow-gold-name-plates/" class="text-muted">Custom Orders</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Customer Care</h4>
-                <ul>
-                    <li><a href="/about-us/" class="text-muted">Our Heritage (About Us)</a></li>
-                    <li><a href="/contact/" class="text-muted">Contact Us</a></li>
-                    <li><a href="/shipping-procedures/" class="text-muted">Shipping Policy</a></li>
-                    <li><a href="/faq/" class="text-muted">FAQ</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Newsletter</h4>
-                <p class="text-muted text-sm mb-3">Subscribe for exclusive offers.</p>
-                <div class="flex">
-                    <input type="email" placeholder="Your Email"
-                        style="padding: 10px; background: #222; border: 1px solid #333; color: white; width: 100%;">
-                    <button class="btn btn-primary" style="padding: 10px 15px;">GO</button>
-                </div>
-            </div>
-        </div>
-        <div class="copyright">
-            &copy; 2027 Alquds Jewelry. All Rights Reserved.
-        </div>
-    </footer>
-
     <script>
-        if (window.netlifyIdentity) {
-            window.netlifyIdentity.on("init", user => {
-                if (!user) {
-                    window.netlifyIdentity.on("login", () => {
-                        document.location.href = "/admin/";
-                    });
-                }
-            });
-        }
-    </script>
-    <script src="/js/app-v3.js"></script>
-
-    <script>
-        // Load Live Metal Prices from pricing.json
-        async function loadMetalPrices() {
-            try {
-                // Add timestamp to bust cache
-                const response = await fetch('data/pricing.json?t=' + new Date().getTime());
-                const data = await response.json();
-
-                // Format prices
-                const goldPrice = `$${data.spotPrice24kOunce?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || 'N/A'}/oz`;
-                const silverPrice = `$${data.silverPriceOunce?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || 'N/A'}/oz`;
-                const platinumPrice = `$${data.platinumPriceOunce?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || 'N/A'}/oz`;
-
-                // Calculate Change Percentages (Prioritize Admin Entry, Fallback to Calculation)
-                const goldChange = data.goldChangePercent !== undefined ? data.goldChangePercent : ((data.spotPrice24kOunce - data.openingPriceGold) / data.openingPriceGold) * 100;
-                const silverChange = data.silverChangePercent !== undefined ? data.silverChangePercent : ((data.silverPriceOunce - data.openingPriceSilver) / data.openingPriceSilver) * 100;
-                const platinumChange = data.platinumChangePercent !== undefined ? data.platinumChangePercent : ((data.platinumPriceOunce - data.openingPricePlatinum) / data.openingPricePlatinum) * 100;
-
-                // Update ALL sets of prices (using classes)
-                document.querySelectorAll('.price-gold').forEach(el => el.textContent = goldPrice);
-                document.querySelectorAll('.price-silver').forEach(el => el.textContent = silverPrice);
-                document.querySelectorAll('.price-platinum').forEach(el => el.textContent = platinumPrice);
-
-                // Update change percentages
-                document.querySelectorAll('.change-gold').forEach(el => updateChange(el, goldChange));
-                document.querySelectorAll('.change-silver').forEach(el => updateChange(el, silverChange));
-                document.querySelectorAll('.change-platinum').forEach(el => updateChange(el, platinumChange));
-
-                console.log('Metal prices loaded successfully!', data.lastUpdated);
-            } catch (error) {
-                console.error('Error loading metal prices:', error);
-            }
-        }
-
-        function updateChange(element, changePercent) {
-            if (!element || changePercent === undefined || changePercent === null) return;
-
-            const formattedChange = `${changePercent > 0 ? '+' : ''}${changePercent.toFixed(2)}%`;
-            element.textContent = formattedChange;
-
-            // Add appropriate class
-            element.classList.remove('up', 'down');
-            if (changePercent > 0) {
-                element.classList.add('up');
-            } else if (changePercent < 0) {
-                element.classList.add('down');
-            }
-        }
-
-        // Load prices on page load
-        window.addEventListener('load', loadMetalPrices);
-
-        // Refresh prices every 5 minutes (if the variable changes somehow, or just to re-render)
-        setInterval(loadMetalPrices, 5 * 60 * 1000);
-
-        // Market Countdown Timer (Chicago/Central Time)
-        function updateMarketCountdown() {
-            // Get current time in Chicago (Central Time)
-            const now = new Date();
-            const chicagoTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
-
-            const day = chicagoTime.getDay(); // 0 = Sunday, 1 = Mon, ... 6 = Sat
-            const hours = chicagoTime.getHours();
-            const minutes = chicagoTime.getMinutes();
-            const seconds = chicagoTime.getSeconds();
-
-            // USER DEFINED Market Hours (Chicago Time):
-            // Mon-Fri: 8:30 AM - 3:00 PM (15:00)
-
-            let isMarketOpen = false;
-            let nextEventTime = new Date(chicagoTime);
-            nextEventTime.setSeconds(0);
-            nextEventTime.setMilliseconds(0);
-
-            // Check Mon-Fri
-            if (day >= 1 && day <= 5) {
-                const nowMinutes = hours * 60 + minutes;
-                const openMinutes = 8 * 60 + 30; // 8:30 AM
-                const closeMinutes = 15 * 60;    // 3:00 PM
-
-                if (nowMinutes >= openMinutes && nowMinutes < closeMinutes) {
-                    isMarketOpen = true;
-                }
+        (async function() {
+            const gate = document.getElementById('pin-gate');
+            const input = document.getElementById('pin-input');
+            const btn = document.getElementById('pin-submit');
+            const err = document.getElementById('pin-error');
+            
+            async function hashPIN(pin) {
+                const msgBuffer = new TextEncoder().encode(pin);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
             }
 
-            let statusText = "MARKET:";
-            let countdown = "OPEN";
+            function loadCMS() {
+                gate.style.display = 'none';
+                const s1 = document.createElement('script');
+                s1.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+                document.body.appendChild(s1);
+                const s2 = document.createElement('script');
+                s2.src = 'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js';
+                document.body.appendChild(s2);
+            }
 
-            if (isMarketOpen) {
-                // OPEN
-                // Optional: Show current time in countdown, or just OPEN
-                // User asked to "pull live date". We will append date to status if possible.
-                // But for now, sticking to standard display.
-
-                document.getElementById('market-status-label-1').textContent = "MARKET:";
-                document.getElementById('market-status-label-2').textContent = "MARKET:";
-                document.getElementById('market-countdown-1').textContent = "OPEN";
-                document.getElementById('market-countdown-2').textContent = "OPEN";
-
-                document.getElementById('market-status-label-1').className = 'metal-label text-green-500';
-                document.getElementById('market-status-label-2').className = 'metal-label text-green-500';
-                document.getElementById('market-countdown-1').className = 'metal-change text-green-500';
-                document.getElementById('market-countdown-2').className = 'metal-change text-green-500';
+            if (sessionStorage.getItem('admin_unlocked') === 'true') {
+                loadCMS();
             } else {
-                // CLOSED
-                statusText = "OPENS IN:";
+                btn.onclick = async () => {
+                    const hash = await hashPIN(input.value);
+                    // Hash corresponds to Master PIN
+                    if (hash === 'da1120c3855f36498839b1e50a97acc3039f176ce5005d5e1f9576145349dee3') { 
+                        sessionStorage.setItem('admin_unlocked', 'true');
+                        loadCMS();
+                    } else {
+                        err.style.display = 'block';
+                        input.value = '';
+                        setTimeout(() => err.style.display = 'none', 3000);
+                    }
+                };
+                
+                input.addEventListener('keyup', (e) => {
+                    if(e.key === 'Enter') btn.onclick();
+                });
+            }
+        })();
+    </script>
 
-                // Determine Next Open
-                if (day >= 1 && day <= 5) {
-                    const nowMinutes = hours * 60 + minutes;
-                    const openMinutes = 8 * 60 + 30;
-                    const closeMinutes = 15 * 60;
+    <script>
+        // Automatic ID Generator for Alquds Jewelry Admin Panel
+        (function() {
+            console.log("=== ALQUDS ADMIN ID AUTO-GENERATOR ACTIVE ===");
 
-                    if (nowMinutes < openMinutes) {
-                        // Today Morning
-                        nextEventTime.setHours(8, 30, 0);
-                    } else if (nowMinutes >= closeMinutes) {
-                        // After Close
-                        if (day === 5) { // Friday -> Monday
-                            nextEventTime.setDate(nextEventTime.getDate() + 3);
-                            nextEventTime.setHours(8, 30, 0);
-                        } else { // Mon-Thu -> Tomorrow
-                            nextEventTime.setDate(nextEventTime.getDate() + 1);
-                            nextEventTime.setHours(8, 30, 0);
+            // Category Prefix Mapping matching Alquds store categories
+            const PREFIX_MAP = {
+                'necklaces': 'NS',           // Necklace Sets
+                'long-necklaces': 'LN',      // Long Necklaces
+                'hand-chains': 'HC',         // Hand Chains / Kaffs
+                'pins': 'Pn',                // Pins
+                'christian-pendants': 'Cp',   // Christian Pendants
+                'bangles': 'B',
+                'bangle-sets': 'BS',
+                'chains': 'Ch',
+                'rings': 'R',
+                'earrings': 'E',
+                'bracelets': 'Br',
+                'pendants': 'P',
+                'frames': 'Fr',
+                'anklets': 'A',
+                'children': 'Kd',
+                'kladas': 'Kc',
+                'bands': 'Bd',
+                'belts': 'Bt',
+                'chokers': 'Ck',
+                'name-plates': 'Np',
+                'white-gold': 'Wg',
+                'silver': 'S',
+                'diamonds': 'D',
+                'coins-bullions': 'Cb'
+            };
+
+            function findFieldGroup(element) {
+                let cur = element.parentElement;
+                if (cur) cur = cur.parentElement; // Go up out of control container
+                while (cur && cur.tagName !== 'FORM' && cur.tagName !== 'BODY') {
+                    const hasIdField = Array.from(cur.querySelectorAll('label, span, div'))
+                        .some(el => el.textContent.trim().toUpperCase() === 'ID');
+                    const hasCategoryField = Array.from(cur.querySelectorAll('label, span, div'))
+                        .some(el => el.textContent.trim().toUpperCase() === 'CATEGORY');
+                    if (hasIdField && hasCategoryField) {
+                        return cur;
+                    }
+                    cur = cur.parentElement;
+                }
+                return document.body;
+            }
+
+            function findInputForLabel(label) {
+                let cur = label.parentElement;
+                while (cur && cur.tagName !== 'FORM' && cur.tagName !== 'BODY') {
+                    const inputs = cur.querySelectorAll('input, select, textarea');
+                    if (inputs.length === 1) {
+                        return inputs[0];
+                    }
+                    cur = cur.parentElement;
+                }
+                return null;
+            }
+
+            function getSelectedCategory(container) {
+                // Find any element containing the text label "Category"
+                const label = Array.from(container.querySelectorAll('label, span, div'))
+                    .find(el => el.textContent.trim().toUpperCase() === 'CATEGORY');
+                
+                if (label) {
+                    const control = findInputForLabel(label);
+                    if (control) {
+                        if (control.tagName === 'SELECT' && control.value) {
+                            return control.value;
+                        }
+                        if (control.tagName === 'INPUT' && control.value) {
+                            return control.value;
                         }
                     }
-                } else if (day === 6) { // Sat -> Mon
-                    nextEventTime.setDate(nextEventTime.getDate() + 2);
-                    nextEventTime.setHours(8, 30, 0);
-                } else if (day === 0) { // Sun -> Mon
-                    nextEventTime.setDate(nextEventTime.getDate() + 1);
-                    nextEventTime.setHours(8, 30, 0);
+                    
+                    // Fallback: Scan the inner text contents for category keywords
+                    const text = label.parentElement ? label.parentElement.textContent.toLowerCase() : '';
+                    const valText = text.replace('category', '').trim();
+                    
+                    if (valText.includes('necklace sets')) {
+                        return 'necklaces';
+                    }
+                    if (getCollectionFilename() === 'diamonds' && valText.includes('necklaces')) {
+                        return 'necklaces';
+                    }
+                    if (valText.includes('long-necklaces') || valText.includes('necklaces')) {
+                        return 'long-necklaces';
+                    }
+                    
+                    const categoriesList = [
+                        'bangle-sets', 'bangles', 
+                        'hand-chains', 'chains', 
+                        'christian-pendants', 'pendants',
+                        'coins-bullions', 'white-gold', 'name-plates', 
+                        'earrings', 'rings', 'bracelets', 'frames', 'anklets', 
+                        'children', 'kladas', 'bands', 'belts', 'chokers', 
+                        'pins', 'silver', 'diamonds'
+                    ];
+                    
+                    for (const cat of categoriesList) {
+                        if (valText.includes(cat)) {
+                            return cat;
+                        }
+                    }
                 }
-
-                // Calc Diff
-                let diff = nextEventTime - chicagoTime;
-                if (diff < 0) diff = 0;
-
-                const daysLeft = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hoursLeft = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutesLeft = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const secondsLeft = Math.floor((diff % (1000 * 60)) / 1000);
-
-                if (daysLeft > 0) {
-                    countdown = `${daysLeft}d ${hoursLeft}h ${minutesLeft}m`;
-                } else if (hoursLeft > 0) {
-                    countdown = `${hoursLeft}h ${minutesLeft}m ${secondsLeft}s`;
-                } else {
-                    countdown = `${minutesLeft}m ${secondsLeft}s`;
-                }
-
-                // Set Text
-                document.getElementById('market-status-label-1').textContent = "OPENS IN:";
-                document.getElementById('market-status-label-2').textContent = "OPENS IN:";
-                document.getElementById('market-countdown-1').textContent = countdown;
-                document.getElementById('market-countdown-2').textContent = countdown;
-
-                document.getElementById('market-status-label-1').className = 'metal-label text-red-500';
-                document.getElementById('market-status-label-2').className = 'metal-label text-red-500';
-                document.getElementById('market-countdown-1').className = 'metal-change text-red-500';
-                document.getElementById('market-countdown-2').className = 'metal-change text-red-500';
+                return null;
             }
-        }
 
-        // Update countdown every second
-        updateMarketCountdown();
-        setInterval(updateMarketCountdown, 1000);
+            function getSelectedColor(container) {
+                if (getCollectionFilename() === 'diamonds') return 'Diamonds';
 
-        // Hero Slideshow (Syncing Background and Text)
-        const bgSlides = document.querySelectorAll('.hero-bg-slide');
-        const textSlides = document.querySelectorAll('.hero-text-slide');
-        if (bgSlides.length > 0 && textSlides.length > 0) {
-            let currentSlide = 0;
-            setInterval(() => {
-                // Fade out current slide
-                bgSlides[currentSlide].classList.remove('active');
-                textSlides[currentSlide].classList.remove('active');
+                // Find any element containing the text label "Color / Material"
+                const label = Array.from(container.querySelectorAll('label, span, div'))
+                    .find(el => el.textContent.trim().toUpperCase() === 'COLOR / MATERIAL');
                 
-                // Increment index
-                currentSlide = (currentSlide + 1) % bgSlides.length;
-                
-                // Fade in next slide
-                bgSlides[currentSlide].classList.add('active');
-                textSlides[currentSlide].classList.add('active');
-            }, 6000); // 6 seconds per slide
-        }
-
-        // Scroll Reveal Animations
-        function revealOnScroll() {
-            const reveals = document.querySelectorAll('.scroll-reveal');
-
-            reveals.forEach(element => {
-                const windowHeight = window.innerHeight;
-                const elementTop = element.getBoundingClientRect().top;
-                const revealPoint = 100;
-
-                if (elementTop < windowHeight - revealPoint) {
-                    element.classList.add('revealed');
+                if (label) {
+                    const control = findInputForLabel(label);
+                    if (control && control.value) {
+                        return control.value;
+                    }
+                    
+                    const text = label.parentElement ? label.parentElement.textContent.toLowerCase() : '';
+                    if (text.includes('diamond')) return 'Diamonds';
+                    if (text.includes('white gold')) return 'White Gold';
+                    if (text.includes('silver')) return 'Silver';
+                    if (text.includes('yellow gold')) return 'Yellow Gold';
                 }
-            });
-        }
+                return 'Yellow Gold'; // Default fallback
+            }
 
-        window.addEventListener('scroll', revealOnScroll);
-        window.addEventListener('load', revealOnScroll);
+            function getMaterialPrefix(color) {
+                if (!color) return '';
+                const c = color.toLowerCase();
+                if (c.includes('diamond')) return 'D';
+                if (c.includes('white gold')) return 'Wg';
+                if (c.includes('silver')) return 'S';
+                return ''; // No prefix for Yellow Gold
+            }
+
+            function getCollectionFilename() {
+                const hash = window.location.hash || '';
+                if (hash.includes('white-gold')) return 'white-gold';
+                if (hash.includes('silver')) return 'silver';
+                if (hash.includes('diamonds')) return 'diamonds';
+                
+                const match = hash.match(/entries\/([a-zA-Z0-9_-]+)/);
+                if (match && match[1]) {
+                    return match[1];
+                }
+                return '';
+            }
+
+            function autoGenerateId(category, idInput, color) {
+                if (!category || document.activeElement === idInput) return;
+                const materialPrefix = getMaterialPrefix(color);
+                const categoryPrefix = (materialPrefix === 'D' && category === 'necklaces') ? 'N' : (PREFIX_MAP[category] || '');
+                const prefix = materialPrefix + categoryPrefix;
+                
+                // 1. Scan the current page inputs first to find the max ID for this prefix (covers unsaved edits)
+                let maxNum = 0;
+                let foundOnPage = false;
+                
+                const allIdInputs = Array.from(document.querySelectorAll('label, span, div'))
+                    .filter(el => el.textContent.trim().toUpperCase() === 'ID')
+                    .map(label => {
+                        return findInputForLabel(label);
+                    })
+                    .filter(input => input && input !== idInput);
+                    
+                allIdInputs.forEach(input => {
+                    const val = input.value.trim();
+                    if (val.toLowerCase().startsWith(prefix.toLowerCase())) {
+                        const numStr = val.substring(prefix.length);
+                        const num = parseInt(numStr, 10);
+                        if (!isNaN(num)) {
+                            if (num > maxNum) maxNum = num;
+                            foundOnPage = true;
+                        }
+                    }
+                });
+
+                if (foundOnPage) {
+                    applyNextId(prefix, maxNum, idInput);
+                    return;
+                }
+
+                // 2. Fallback: Fetch existing products from the corresponding database file
+                const filename = getCollectionFilename() || category;
+                fetch('../data/products/' + filename + '.json')
+                    .then(r => {
+                        if (!r.ok) throw new Error("File not found");
+                        return r.json();
+                    })
+                    .then(data => {
+                        const products = data.products_list || [];
+                        products.forEach(p => {
+                            const idStr = String(p.id).trim();
+                            if (idStr.toLowerCase().startsWith(prefix.toLowerCase())) {
+                                const numStr = idStr.substring(prefix.length);
+                                const num = parseInt(numStr, 10);
+                                if (!isNaN(num) && num > maxNum) {
+                                    maxNum = num;
+                                }
+                            }
+                        });
+                        
+                        applyNextId(prefix, maxNum, idInput);
+                    })
+                    .catch(err => {
+                        // File doesn't exist yet, start with 1
+                        applyNextId(prefix, 0, idInput);
+                    });
+            }
+
+            function applyNextId(prefix, maxNum, idInput) {
+                if (document.activeElement === idInput) return;
+                const nextNum = maxNum + 1;
+                const nextId = prefix + nextNum;
+                
+                const currentVal = idInput.value.trim();
+                const currentPrefix = currentVal.replace(/[0-9]/g, '');
+                
+                // Only fill if empty or if the prefix changes (e.g. they switched category or metal color)
+                if (!currentVal || currentPrefix.toLowerCase() !== prefix.toLowerCase()) {
+                    // Bypass React's DOM setter interception to force state update
+                    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+                    if (setter) {
+                        setter.call(idInput, nextId);
+                    } else {
+                        idInput.value = nextId;
+                    }
+                    
+                    // Dispatch events so React registers the input value changes
+                    idInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    idInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            }
+
+            // 1. Proactive observer to scan for empty or mismatched ID fields when the DOM updates
+            function scanAndAutoFill() {
+                const labels = Array.from(document.querySelectorAll('label, span, div'))
+                    .filter(el => el.textContent.trim().toUpperCase() === 'ID');
+                    
+                labels.forEach(label => {
+                    const idInput = findInputForLabel(label);
+                    
+                    if (idInput && document.activeElement !== idInput) {
+                        const itemContainer = findFieldGroup(idInput);
+                        if (itemContainer) {
+                            const category = getSelectedCategory(itemContainer);
+                            const color = getSelectedColor(itemContainer);
+                            if (category) {
+                                const materialPrefix = getMaterialPrefix(color);
+                                const categoryPrefix = (materialPrefix === 'D' && category === 'necklaces') ? 'N' : (PREFIX_MAP[category] || '');
+                                const prefix = materialPrefix + categoryPrefix;
+                                
+                                const currentVal = idInput.value.trim();
+                                const currentPrefix = currentVal.replace(/[0-9]/g, '');
+                                
+                                // Trigger updates if the ID is blank or does not match the material + category prefix
+                                if (!currentVal || currentPrefix.toLowerCase() !== prefix.toLowerCase()) {
+                                    autoGenerateId(category, idInput, color);
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // PERFORMANCE UPGRADE: Replaced the heavy DOM MutationObserver with lightweight event listeners.
+            // This stops the browser from continuously scanning the page while you are typing!
+            let scanTimeout;
+            function triggerScan() {
+                clearTimeout(scanTimeout);
+                scanTimeout = setTimeout(scanAndAutoFill, 600);
+            }
+            
+            // Only scan when clicking (like opening a category) or changing a field, never while typing!
+            document.body.addEventListener('click', triggerScan);
+            document.body.addEventListener('focusout', triggerScan);
+            document.body.addEventListener('change', triggerScan);
+
+        })();
     </script>
 </body>
 
