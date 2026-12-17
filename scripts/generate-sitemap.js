@@ -22,6 +22,10 @@ const SILVER_CATS = [
     'rings', 'bands', 'pendants', 'bracelets', 'chains', 'women'
 ];
 
+const DIAMOND_CATS = [
+    'rings', 'necklaces', 'earrings', 'bracelets'
+];
+
 function escapeXml(str) {
     return String(str || '')
         .replace(/&/g, '&amp;')
@@ -125,6 +129,9 @@ WHITE_GOLD_CATS.forEach(cat => {
 });
 SILVER_CATS.forEach(cat => {
     urls.push({ loc: `${DOMAIN}/product-category/silver-${cat}/`, changefreq: 'daily', priority: '0.8' });
+});
+DIAMOND_CATS.forEach(cat => {
+    urls.push({ loc: `${DOMAIN}/product-category/diamonds-${cat}/`, changefreq: 'daily', priority: '0.8' });
 });
 
 // Read all products (read-only) and deduplicate by ID
