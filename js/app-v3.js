@@ -241,7 +241,7 @@ const MATERIAL_MAP = {
     'yellow-gold': { filterField: 'color', filterValue: 'Yellow Gold', label: 'Yellow Gold' },
     'white-gold': { filterField: 'color', filterValue: 'White Gold', label: 'White Gold' },
     'silver': { filterField: 'color', filterValue: 'Silver', label: 'Silver Jewelry' },
-    'diamonds': { filterField: 'category', filterValue: 'diamonds', label: 'Diamond Jewelry' },
+    'diamonds': { filterField: 'color', filterValue: 'Diamonds', label: 'Diamond Jewelry' },
     'coins-bullions': { filterField: 'category', filterValue: 'coins-bullions', label: 'Coins & Bullions' }
 };
 
@@ -287,6 +287,13 @@ const SILVER_CATS = [
     { id: 'bracelets', label: 'Bracelets', image: '/.netlify/images?url=/assets/cat_sv_bracelets.png' },
     { id: 'chains', label: 'Chains', image: '/.netlify/images?url=/assets/cat_sv_chains.png' },
     { id: 'women', label: 'Women', image: '/.netlify/images?url=/assets/cat_sv_women.png' }
+];
+
+const DIAMOND_CATS = [
+    { id: 'rings', label: 'Rings', image: '/.netlify/images?url=/assets/cat_dm_rings.jpg' },
+    { id: 'necklaces', label: 'Necklaces', image: '/.netlify/images?url=/assets/cat_dm_necklaces.jpg' },
+    { id: 'earrings', label: 'Earrings', image: '/.netlify/images?url=/assets/cat_dm_earrings.jpg' },
+    { id: 'bracelets', label: 'Bracelets', image: '/.netlify/images?url=/assets/cat_dm_bracelets.jpg' }
 ];
 
 // Helper: Calculate Price dynamically
@@ -769,8 +776,9 @@ function renderCartDrawer() {
         const itemTotal = item.price * item.quantity;
         subtotal += itemTotal;
         
-        let metaDetails = `${item.karat}k`;
+        let metaDetails = item.karat ? `${item.karat}k` : 'Fine Jewelry';
         if (item.metal === 'Silver' || item.color === 'Silver' || item.category === 'silver') metaDetails = 'Silver';
+        else if (item.color === 'Diamonds' || item.category === 'diamonds' || item._sourceCategory === 'diamonds') metaDetails = item.karat ? `${item.karat}k Diamond` : 'Diamond';
         if (item.weight && item.weight !== 'Varies' && item.weight !== 'N/A' && Number(item.weight) > 0) {
             metaDetails += ` • ${item.weight}g`;
         }
@@ -1088,7 +1096,7 @@ function createProductCard(product) {
             </div>
             <div class="product-info">
                 <div class="product-meta">
-                    ${(product.metal === 'Silver' || product.color === 'Silver' || product.category === 'silver') ? 'Silver' : (product.metal === 'Platinum' ? 'Platinum' : (product.karat ? product.karat + 'k Gold' : 'Gold'))} 
+                    ${(product.metal === 'Silver' || product.color === 'Silver' || product.category === 'silver') ? 'Silver' : (product.metal === 'Platinum' ? 'Platinum' : ((product.color === 'Diamonds' || product._sourceCategory === 'diamonds' || product.category === 'diamonds') ? (product.karat ? product.karat + 'k Diamond' : 'Diamonds') : (product.karat ? product.karat + 'k Gold' : 'Gold')))} 
                     | ${product.id}
                 </div>
                 <h3 class="product-title"><a href="/product/${encodeURIComponent(product.id)}/">${product.name}</a></h3>
@@ -1137,6 +1145,12 @@ function parseWooUrl() {
         } else if (slug.startsWith('silver-')) {
             cat = 'silver';
             sub = slug.substring(7);
+        } else if (slug.startsWith('diamonds-')) {
+            cat = 'diamonds';
+            sub = slug.substring(9);
+        } else if (slug.startsWith('diamond-')) {
+            cat = 'diamonds';
+            sub = slug.substring(8);
         } else {
             search = slug;
         }
@@ -1199,11 +1213,12 @@ async function initApp() {
                     if (!res.ok) return { products_list: [] };
                     return res.json();
                 })
-                .catch(e => ({ products_list: [] }))
+                .then(data => (data.products_list || []).map(item => ({ ...item, _sourceCategory: cat })))
+                .catch(e => [])
         );
 
         const productsResults = await Promise.all(productPromises);
-        const rawProducts = productsResults.flatMap(data => data.products_list || []);
+        const rawProducts = productsResults.flat();
 
 
         // 2. Calculate Prices and Normalize Images
@@ -1329,10 +1344,22 @@ function renderCatalog(reset = true) {
     if (sidebar && catParam !== 'silver' && !document.getElementById('sidebar-karat-filter')) {
         const priceContainer = sidebar.querySelector('.price-filter-container');
         if (priceContainer) {
-            priceContainer.insertAdjacentHTML('afterend', `
-                <div id="sidebar-karat-filter" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
-                    <h3 style="color: var(--color-gold); font-size: 1rem; margin-bottom: 20px; font-weight: normal; border-bottom: 1px solid #333; padding-bottom: 10px;">Filter by Karat</h3>
-                    <div style="display: flex; flex-direction: column; gap: 12px; padding: 5px 0;">
+            const karatOptionsHTML = catParam === 'diamonds'
+                ? `
+                        <label class="karat-filter-label" style="display: flex; align-items: center; gap: 10px; color: #ccc; cursor: pointer; font-size: 0.95rem; font-family: var(--font-body);">
+                            <input type="checkbox" value="21" class="karat-filter-checkbox">
+                            21K Gold
+                        </label>
+                        <label class="karat-filter-label" style="display: flex; align-items: center; gap: 10px; color: #ccc; cursor: pointer; font-size: 0.95rem; font-family: var(--font-body);">
+                            <input type="checkbox" value="18" class="karat-filter-checkbox">
+                            18K Gold
+                        </label>
+                        <label class="karat-filter-label" style="display: flex; align-items: center; gap: 10px; color: #ccc; cursor: pointer; font-size: 0.95rem; font-family: var(--font-body);">
+                            <input type="checkbox" value="14" class="karat-filter-checkbox">
+                            14K Gold
+                        </label>
+                `
+                : `
                         <label class="karat-filter-label" style="display: flex; align-items: center; gap: 10px; color: #ccc; cursor: pointer; font-size: 0.95rem; font-family: var(--font-body);">
                             <input type="checkbox" value="22" class="karat-filter-checkbox">
                             22K Gold
@@ -1345,6 +1372,12 @@ function renderCatalog(reset = true) {
                             <input type="checkbox" value="18" class="karat-filter-checkbox">
                             18K Gold
                         </label>
+                `;
+            priceContainer.insertAdjacentHTML('afterend', `
+                <div id="sidebar-karat-filter" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+                    <h3 style="color: var(--color-gold); font-size: 1rem; margin-bottom: 20px; font-weight: normal; border-bottom: 1px solid #333; padding-bottom: 10px;">Filter by Karat</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px; padding: 5px 0;">
+                        ${karatOptionsHTML}
                     </div>
                 </div>
             `);
@@ -1439,7 +1472,11 @@ function renderCatalog(reset = true) {
         materialConfig = MATERIAL_MAP[catParam];
         if (materialConfig) {
             scopeProducts = products.filter(p => {
+                if (catParam === 'diamonds') {
+                    return p.color === 'Diamonds' || p.category === 'diamonds' || p._sourceCategory === 'diamonds';
+                }
                 if (materialConfig.filterField === 'color') {
+                    if (p._sourceCategory === 'diamonds' || p.color === 'Diamonds') return false;
                     const prodColor = p.color || 'Yellow Gold';
                     return prodColor === materialConfig.filterValue;
                 }
@@ -1463,7 +1500,7 @@ function renderCatalog(reset = true) {
             });
             let catHTML = '';
 
-            if (catParam === 'yellow-gold' || catParam === 'white-gold' || catParam === 'silver') {
+            if (catParam === 'yellow-gold' || catParam === 'white-gold' || catParam === 'silver' || catParam === 'diamonds') {
                 // Hide Filter Sidebar for Material Root Pages
                 const sidebar = document.querySelector('aside');
                 if (sidebar) sidebar.style.display = 'none';
@@ -1471,6 +1508,7 @@ function renderCatalog(reset = true) {
                 let catsList = YELLOW_GOLD_CATS;
                 if (catParam === 'white-gold') catsList = WHITE_GOLD_CATS;
                 if (catParam === 'silver') catsList = SILVER_CATS;
+                if (catParam === 'diamonds') catsList = DIAMOND_CATS;
 
                 catHTML = catsList.map(cat => {
                     // Use the predefined category image to ensure consistency
@@ -1503,9 +1541,16 @@ function renderCatalog(reset = true) {
 
         if (subParam) {
             currentFilteredProducts = scopeProducts.filter(p => p.category === subParam);
-            let catObj = YELLOW_GOLD_CATS.find(c => c.id === subParam) || 
+            let activeCatsList = YELLOW_GOLD_CATS;
+            if (catParam === 'white-gold') activeCatsList = WHITE_GOLD_CATS;
+            else if (catParam === 'silver') activeCatsList = SILVER_CATS;
+            else if (catParam === 'diamonds') activeCatsList = DIAMOND_CATS;
+
+            let catObj = activeCatsList.find(c => c.id === subParam) ||
+                         YELLOW_GOLD_CATS.find(c => c.id === subParam) || 
                          WHITE_GOLD_CATS.find(c => c.id === subParam) ||
-                         SILVER_CATS.find(c => c.id === subParam);
+                         SILVER_CATS.find(c => c.id === subParam) ||
+                         DIAMOND_CATS.find(c => c.id === subParam);
             const subLabel = catObj ? catObj.label : (subParam.charAt(0).toUpperCase() + subParam.slice(1));
             pageLabel += ' - ' + subLabel;
         } else {
@@ -1640,6 +1685,7 @@ function renderCatalog(reset = true) {
             let catsList = YELLOW_GOLD_CATS;
             if (parent === 'white-gold') catsList = WHITE_GOLD_CATS;
             if (parent === 'silver') catsList = SILVER_CATS;
+            if (parent === 'diamonds') catsList = DIAMOND_CATS;
 
             const html = catsList.map(cat => {
                 const isActive = (cat.id === subParam) ? 'active' : '';
@@ -1860,6 +1906,7 @@ function updateSidebar(categories, parentCat, activeSub) {
     let catsList = YELLOW_GOLD_CATS;
     if (parentCat === 'white-gold') catsList = WHITE_GOLD_CATS;
     if (parentCat === 'silver') catsList = SILVER_CATS;
+    if (parentCat === 'diamonds') catsList = DIAMOND_CATS;
 
     const html = catsList.map(cat => {
         const isActive = (cat.id === activeSub) ? 'text-gold' : 'text-muted';
@@ -1937,9 +1984,12 @@ function renderProductDetail() {
     const breadCat = document.getElementById('breadcrumb-category');
     const breadProd = document.getElementById('breadcrumb-product');
     if (breadCat) {
-        let catObj = YELLOW_GOLD_CATS.find(c => c.id === product.category) || 
+        const isDiamondProd = product.color === 'Diamonds' || product._sourceCategory === 'diamonds' || product.category === 'diamonds';
+        let catObj = (isDiamondProd ? DIAMOND_CATS.find(c => c.id === product.category) : null) ||
+                     YELLOW_GOLD_CATS.find(c => c.id === product.category) || 
                      WHITE_GOLD_CATS.find(c => c.id === product.category) ||
-                     SILVER_CATS.find(c => c.id === product.category);
+                     SILVER_CATS.find(c => c.id === product.category) ||
+                     DIAMOND_CATS.find(c => c.id === product.category);
         breadCat.innerText = catObj ? catObj.label : (product.category.charAt(0).toUpperCase() + product.category.slice(1));
     }
     if (breadProd) breadProd.innerText = product.name;
@@ -2069,10 +2119,11 @@ function renderProductDetail() {
     let catSlug = String(product.category || '').toLowerCase();
 
     // Determine the most appropriate parent link
+    const isDiamondProduct = product.color === 'Diamonds' || product._sourceCategory === 'diamonds' || catSlug === 'diamonds';
     if (product.category === 'coins-bullions') {
         backUrl = '/coins-bullions/';
-    } else if (catSlug === 'diamonds') {
-        backUrl = '/diamond-jewelry/';
+    } else if (isDiamondProduct) {
+        backUrl = (catSlug && catSlug !== 'diamonds') ? `/product-category/diamonds-${catSlug}/` : '/diamond-jewelry/';
     } else if (product.metal === 'Silver' || product.color === 'Silver' || product.category === 'silver') {
         backUrl = `/product-category/silver-${catSlug}/`;
     } else if (product.color === 'White Gold') {
@@ -2082,9 +2133,11 @@ function renderProductDetail() {
         backUrl = `/product-category/yellow-gold-${catSlug}/`;
     }
 
-    let catObj = YELLOW_GOLD_CATS.find(c => c.id === catSlug) || 
+    let catObj = (isDiamondProduct ? DIAMOND_CATS.find(c => c.id === catSlug) : null) ||
+                 YELLOW_GOLD_CATS.find(c => c.id === catSlug) || 
                  WHITE_GOLD_CATS.find(c => c.id === catSlug) ||
-                 SILVER_CATS.find(c => c.id === catSlug);
+                 SILVER_CATS.find(c => c.id === catSlug) ||
+                 DIAMOND_CATS.find(c => c.id === catSlug);
     const catName = catObj ? catObj.label : catSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
     container.innerHTML = `
@@ -2136,6 +2189,21 @@ function renderProductDetail() {
                     <tr style="border-bottom: 1px solid #333;"><td style="padding: 12px 0; color: var(--color-text-muted); font-size: 0.9rem;">Thickness:</td><td style="padding: 12px 0; color: white; text-align: right; font-weight: 500;">${thicknessDisplay}</td></tr>
                     <tr><td style="padding: 12px 0; color: var(--color-text-muted); font-size: 0.9rem;">Item No.:</td><td style="padding: 12px 0; color: var(--color-gold); text-align: right; font-weight: 500;">${product.itemNo || product.id || 'N/A'}</td></tr>
                 `;
+            })()
+            : isDiamondProduct ?
+            (() => {
+                let rows = '';
+                if (product.karat) {
+                    rows += `<tr style="border-bottom: 1px solid #333;"><td style="padding: 12px 0; color: var(--color-text-muted); font-size: 0.9rem;">Purity:</td><td style="padding: 12px 0; color: white; text-align: right; font-weight: 500;">${product.karat} Karats</td></tr>`;
+                }
+                if (product.caratWeight && String(product.caratWeight).trim() !== '') {
+                    rows += `<tr style="border-bottom: 1px solid #333;"><td style="padding: 12px 0; color: var(--color-text-muted); font-size: 0.9rem;">Carat Weight:</td><td style="padding: 12px 0; color: white; text-align: right; font-weight: 500;">${product.caratWeight}</td></tr>`;
+                }
+                if (product.weight && String(product.weight).trim() !== '' && product.weight !== 'N/A') {
+                    rows += `<tr style="border-bottom: 1px solid #333;"><td style="padding: 12px 0; color: var(--color-text-muted); font-size: 0.9rem;">Weight:</td><td style="padding: 12px 0; color: white; text-align: right; font-weight: 500;">${product.weight} ${product.weight === 'Varies' ? '' : 'Gms'}</td></tr>`;
+                }
+                rows += `<tr><td style="padding: 12px 0; color: var(--color-text-muted); font-size: 0.9rem;">Item No.:</td><td style="padding: 12px 0; color: var(--color-gold); text-align: right; font-weight: 500;">${product.itemNo || product.id || 'N/A'}</td></tr>`;
+                return rows;
             })()
             :
             `<tr style="border-bottom: 1px solid #333;"><td style="padding: 12px 0; color: var(--color-text-muted); font-size: 0.9rem;">Purity:</td><td style="padding: 12px 0; color: white; text-align: right; font-weight: 500;">${product.karat} Karats</td></tr>
