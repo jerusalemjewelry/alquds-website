@@ -71,7 +71,7 @@
       "name": "21k Gold Heritage Hand Chains/Kaffs",
       "featured": true,
       "karat": 21,
-      "outOfStock": false,
+      "outOfStock": true,
       "isDynamic": true,
       "marginPercent": 20,
       "weight": "8..93",
