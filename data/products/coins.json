@@ -2,6 +2,22 @@
   "products_list": [
     {
       "color": "Yellow Gold",
+      "laborPerGram": 42,
+      "taxable": true,
+      "name": "21k 5gram Olive Branch Frame",
+      "featured": true,
+      "karat": 21,
+      "outOfStock": false,
+      "isDynamic": true,
+      "marginPercent": 2,
+      "weight": "2.20",
+      "id": "Fr77",
+      "image": "assets/pendant-2.20.png",
+      "description": "This premium 21K solid gold coin bezel frame is masterfully designed to encase and secure standard 5g suisse ounce bar.",
+      "category": "frames"
+    },
+    {
+      "color": "Yellow Gold",
       "laborPerGram": 27,
       "taxable": true,
       "name": "21k HIMO Gold Coin  (Lira) Frame (bezel) - 2 row ",
