@@ -7,7 +7,7 @@
       "name": "21k 5gram Olive Branch Frame",
       "featured": true,
       "karat": 21,
-      "outOfStock": false,
+      "outOfStock": true,
       "isDynamic": true,
       "marginPercent": 2,
       "weight": "2.20",
