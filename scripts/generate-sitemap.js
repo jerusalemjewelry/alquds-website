@@ -124,6 +124,7 @@ const urls = [
     { loc: `${DOMAIN}/contact/`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${DOMAIN}/shipping-procedures/`, changefreq: 'monthly', priority: '0.5' },
     { loc: `${DOMAIN}/faq/`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${DOMAIN}/21k-gold-guide/`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${DOMAIN}/ring-sizer/index.html`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${DOMAIN}/necklace-sizer/index.html`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${DOMAIN}/wrist-sizer/index.html`, changefreq: 'monthly', priority: '0.7' }
