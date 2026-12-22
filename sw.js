@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v14'; // Bumped version for updated showroom hours (8 PM)
+const STATIC_CACHE_NAME = 'alquds-static-v15'; // Bumped version for 21K Gold Buying Guide page
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 

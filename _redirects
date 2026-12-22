@@ -285,6 +285,10 @@ https://alquds-webstite.netlify.app/* https://alqudsjewelry.com/:splat 301!
 /about/ /about.html 200
 /faq /faq.html 200
 /faq/ /faq.html 200
+/21k-gold-guide /21k-gold-guide.html 200
+/21k-gold-guide/ /21k-gold-guide.html 200
+/21k-gold-jewelry-bridgeview /21k-gold-guide.html 200
+/21k-gold-jewelry-bridgeview/ /21k-gold-guide.html 200
 
 # Catch-all to fix Netlify 404s
 /* /index.html 200
