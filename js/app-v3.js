@@ -931,6 +931,7 @@ let currentPage = 1;
 let currentFilteredProducts = [];
 let activeFrameFilter = null; // 'coin' or 'ounce'
 let activeBangleSizeFilter = null; // 'small', 'medium', 'large', or 'xlarge'
+let activeRingSizeFilter = null; // '5', '5.5', ..., '11'
 let activePendantFilter = null; // 'evil-eye', 'maps', 'islamic'
 let currentSortOption = 'featured'; // 'featured', 'price-asc', 'price-desc', 'id-asc', 'name-asc'
 
@@ -1005,6 +1006,111 @@ let currentSortOption = 'featured'; // 'featured', 'price-asc', 'price-desc', 'i
                     box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
                 }
             }
+
+            /* Sleek Luxury Ring Size Filter Bar */
+            .ring-size-filter-bar {
+                width: 100%;
+                grid-column: 1 / -1;
+                margin: 12px 0 28px 0;
+                padding: 18px 22px;
+                border-radius: 14px;
+                background: linear-gradient(135deg, rgba(10, 10, 12, 0.92) 0%, rgba(24, 19, 8, 0.85) 55%, rgba(10, 10, 12, 0.92) 100%);
+                border: 1px solid rgba(212, 175, 55, 0.38);
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(212, 175, 55, 0.08);
+            }
+            .ring-size-bar-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 14px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+            }
+            .ring-size-bar-title {
+                font-family: var(--font-heading);
+                color: var(--color-gold, #d4af37);
+                font-size: 0.92rem;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .ring-size-guide-mini {
+                color: #d4d4d8;
+                font-size: 0.82rem;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: color 0.2s ease;
+            }
+            .ring-size-guide-mini:hover {
+                color: var(--color-gold, #d4af37);
+            }
+            .ring-size-pills {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+            .ring-size-pill {
+                min-width: 46px;
+                height: 36px;
+                padding: 0 12px;
+                border-radius: 999px;
+                background: rgba(18, 18, 20, 0.9);
+                border: 1px solid rgba(212, 175, 55, 0.35);
+                color: #e4e4e7;
+                font-family: var(--font-body);
+                font-size: 0.85rem;
+                font-weight: 500;
+                letter-spacing: 0.4px;
+                cursor: pointer;
+                transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .ring-size-pill:hover {
+                border-color: var(--color-gold, #d4af37);
+                color: #ffffff;
+                background: rgba(212, 175, 55, 0.14);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+            }
+            .ring-size-pill.active {
+                background: linear-gradient(135deg, #e5c458 0%, #d4af37 100%);
+                border-color: #e5c458;
+                color: #080808;
+                font-weight: 700;
+                box-shadow: 0 0 16px rgba(212, 175, 55, 0.48);
+                transform: translateY(-1px);
+            }
+            .ring-size-pill-all {
+                padding: 0 16px;
+                text-transform: uppercase;
+                font-size: 0.76rem;
+                letter-spacing: 1px;
+            }
+            @media (max-width: 768px) {
+                .ring-size-filter-bar {
+                    padding: 14px 12px;
+                }
+                .ring-size-bar-header {
+                    justify-content: center;
+                    text-align: center;
+                }
+                .ring-size-pill {
+                    min-width: 42px;
+                    height: 34px;
+                    padding: 0 10px;
+                    font-size: 0.8rem;
+                }
+            }
         `;
         document.head.appendChild(style);
     }
@@ -1033,6 +1139,15 @@ window.toggleBangleSizeFilter = function(size) {
         activeBangleSizeFilter = null;
     } else {
         activeBangleSizeFilter = size;
+    }
+    renderCatalog(true);
+};
+
+window.toggleRingSizeFilter = function(size) {
+    if (!size || activeRingSizeFilter === size) {
+        activeRingSizeFilter = null;
+    } else {
+        activeRingSizeFilter = size;
     }
     renderCatalog(true);
 };
@@ -1853,6 +1968,59 @@ function renderCatalog(reset = true) {
         if (pendantFilterContainer) pendantFilterContainer.remove();
     }
 
+    // Rings & Bands page sleek Ring Size filter bar (Sizes 5 - 11 with half sizes)
+    const isRingsPage = (subParam === 'rings' || catParam === 'rings' || subParam === 'bands' || catParam === 'bands');
+    let ringSizeFilterContainer = document.getElementById('ring-size-filter-container');
+    if (isRingsPage) {
+        const ringSizes = ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11'];
+        if (!ringSizeFilterContainer) {
+            ringSizeFilterContainer = document.createElement('div');
+            ringSizeFilterContainer.id = 'ring-size-filter-container';
+            ringSizeFilterContainer.className = 'ring-size-filter-bar';
+            grid.parentNode.insertBefore(ringSizeFilterContainer, grid);
+        }
+
+        const sizeButtonsHTML = ringSizes.map(sz => {
+            const isActive = activeRingSizeFilter === sz ? 'active' : '';
+            return `<button type="button" class="ring-size-pill ${isActive}" onclick="toggleRingSizeFilter('${sz}')">${sz}</button>`;
+        }).join('');
+
+        ringSizeFilterContainer.innerHTML = `
+            <div class="ring-size-bar-header">
+                <span class="ring-size-bar-title">
+                    <i class="fa-regular fa-gem"></i> Filter by Ring Size
+                </span>
+                <a href="/ring-sizer/index.html" target="_blank" class="ring-size-guide-mini">
+                    <i class="fa-solid fa-ruler-horizontal"></i> Find Your Size &rarr;
+                </a>
+            </div>
+            <div class="ring-size-pills" role="group" aria-label="Filter rings by US size">
+                <button type="button" class="ring-size-pill ring-size-pill-all ${!activeRingSizeFilter ? 'active' : ''}" onclick="toggleRingSizeFilter(null)">All</button>
+                ${sizeButtonsHTML}
+            </div>
+        `;
+
+        if (activeRingSizeFilter) {
+            const targetSize = parseFloat(activeRingSizeFilter);
+            currentFilteredProducts = currentFilteredProducts.filter(p => {
+                const nameText = String(p.name || '');
+                const descText = String(p.description || '');
+                const nameMatch = nameText.match(/(?:size|sz)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+                if (nameMatch) {
+                    return parseFloat(nameMatch[1]) === targetSize;
+                }
+                const descMatch = descText.match(/(?:us\s*ring\s*size|ring\s*size|size|sz)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+                if (descMatch) {
+                    return parseFloat(descMatch[1]) === targetSize;
+                }
+                return false;
+            });
+        }
+    } else {
+        if (ringSizeFilterContainer) ringSizeFilterContainer.remove();
+        activeRingSizeFilter = null;
+    }
+
     // Apply Sorting Options
     if (currentSortOption && currentSortOption !== 'featured') {
         currentFilteredProducts.sort((a, b) => {
@@ -1877,7 +2045,15 @@ function renderCatalog(reset = true) {
     const itemsToShow = currentFilteredProducts.slice(start, end);
 
     if (itemsToShow.length === 0) {
-        grid.innerHTML = '<div class="col-span-4 flex flex-col items-center justify-center py-20 text-center"><h2 style="font-family: \\\'Playfair Display\\\', serif; color: var(--gold); margin-bottom: 15px; font-style: italic; letter-spacing: 2px; font-size: 2.5rem; width: 100%;">Coming Soon</h2><p class="text-muted text-lg" style="max-width: 500px; margin: 0 auto; width: 100%;">We are currently curating a stunning collection for this category. Check back soon for exclusive new arrivals.</p></div>';
+        if (isRingsPage && activeRingSizeFilter) {
+            grid.innerHTML = `<div class="col-span-4 flex flex-col items-center justify-center py-20 text-center" style="grid-column: 1 / -1;">
+                <h2 style="font-family: 'Playfair Display', serif; color: var(--color-gold, #d4af37); margin-bottom: 12px; font-size: 2rem; width: 100%;">No Size ${activeRingSizeFilter} Rings Currently Listed</h2>
+                <p class="text-muted text-lg" style="max-width: 520px; margin: 0 auto 22px; width: 100%;">Most of our rings can be custom-sized in our Bridgeview showroom — call <a href="tel:+17082339508" style="color: var(--color-gold, #d4af37); font-weight: 600;">(708) 233-9508</a> or view all available sizes below.</p>
+                <button type="button" class="btn btn-primary" onclick="toggleRingSizeFilter(null)" style="padding: 10px 26px;">Show All Ring Sizes</button>
+            </div>`;
+        } else {
+            grid.innerHTML = '<div class="col-span-4 flex flex-col items-center justify-center py-20 text-center"><h2 style="font-family: \\\'Playfair Display\\\', serif; color: var(--gold); margin-bottom: 15px; font-style: italic; letter-spacing: 2px; font-size: 2.5rem; width: 100%;">Coming Soon</h2><p class="text-muted text-lg" style="max-width: 500px; margin: 0 auto; width: 100%;">We are currently curating a stunning collection for this category. Check back soon for exclusive new arrivals.</p></div>';
+        }
         removeLoadMore();
         return;
     }
