@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v15'; // Bumped version for 21K Gold Buying Guide page
+const STATIC_CACHE_NAME = 'alquds-static-v16'; // Bumped version for Ring Size filter bar (5-11)
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
