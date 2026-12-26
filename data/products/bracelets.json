@@ -2,6 +2,38 @@
   "products_list": [
     {
       "color": "Yellow Gold",
+      "laborPerGram": 35,
+      "taxable": true,
+      "name": "21K Gold Janzeer Bracelet with Dangling Halabi Chain",
+      "featured": true,
+      "karat": 21,
+      "outOfStock": false,
+      "isDynamic": true,
+      "marginPercent": 0,
+      "weight": "12.90",
+      "id": "Br48",
+      "image": "assets/bracelet-12.90.png",
+      "description": "Blend bold presence with graceful movement in this authentic 21K Yellow Gold Janzeer Bracelet with Dangling Halabi Chain from Alquds Jewelry. Combining classic interlocking Janzeer (جنزير) links with a delicately draped Halabi (حلبي) accent chain that catches the light with every gesture, this solid 21K gold bracelet brings unmistakable Middle Eastern artistry to your wrist.\n\nFeatures\n\nCrafted in genuine, stamped 21K Yellow Gold (875) with a rich, radiant finish\nIconic Janzeer (جنزير) chain-link body accented with a fluid, dangling Halabi (حلبي) chain detail\nEye-catching movement and shimmer that elevates both solo wear and bangle stacks\nAuthentic high-karat Middle Eastern craftsmanship backed by lasting real gold value\n\nWhy You’ll Love It\n\nUnites two beloved heritage styles — the bold strength of a Janzeer bracelet and the feminine elegance of a Halabi drape\nEffortlessly stands out for weddings, Eid celebrations, engagements, and elevated everyday styling\nA memorable, heirloom-worthy 21K gold gift that holds timeless beauty and real gold value\nShipped fully insured nationwide from our family-owned Bridgeview, IL showroom\n\nCare Instructions\n\nRemove before swimming, showering, exercising, or applying lotions and perfumes\nGently wipe with a soft, lint-free polishing cloth after wear to preserve its rich 21K golden luster\nStore flat in a lined jewelry box or velvet pouch to keep the dangling Halabi chain tangle-free\n\nاسوارة جنزير ذهب عيار 21 مع سلسلة حلبي متدلية — فخامة شرقية أصيلة وحركة ساحرة من مجوهرات القدس.\n\nTimeless 21K Middle Eastern gold elegance, crafted from our family to yours at Alquds Jewelry.",
+      "category": "bracelets"
+    },
+    {
+      "color": "Yellow Gold",
+      "laborPerGram": 35,
+      "taxable": true,
+      "name": "21K Yellow Gold Janzeer Bracelet (اسوارة جنزير)",
+      "featured": true,
+      "karat": 21,
+      "outOfStock": false,
+      "isDynamic": true,
+      "marginPercent": 0,
+      "weight": "16.8",
+      "id": "Br47",
+      "image": "assets/bracelet-16.8.png",
+      "description": "Make a bold, unmistakable statement with this authentic 21K Yellow Gold Janzeer Bracelet (اسوارة جنزير) from Alquds Jewelry. Featuring the iconic interlocking Janzeer link design beloved in Middle Eastern gold jewelry, this solid 21K gold bracelet balances timeless strength with radiant high-karat luxury. Whether worn solo as a signature wrist piece or stacked alongside your favorite gold bangles, it brings effortless elegance to every occasion.\n\nFeatures\n\nCrafted in genuine, stamped 21K Yellow Gold (875) with a rich, luminous finish\nClassic interlocking Janzeer (جنزير) chain-link design for bold presence and lasting durability\nComfortable, secure fit suited for solo wear or effortless stacking with bangles and watches\nAuthentic high-karat Middle Eastern craftsmanship backed by real gold value\n\nWhy You’ll Love It\n\nA timeless everyday staple that transitions seamlessly from casual wear to weddings, Eid, and evening events\nSubstantial 21K gold richness that holds its beauty and intrinsic value for generations\nA meaningful, heirloom-worthy gift for birthdays, anniversaries, graduations, and special milestones\nShipped fully insured nationwide from our family-owned Bridgeview, IL showroom\n\nCare Instructions\n\nRemove before swimming, showering, exercising, or applying lotions and perfumes\nGently wipe with a soft, lint-free polishing cloth after wear to maintain its rich 21K shine\nStore flat in a lined jewelry box or velvet pouch to prevent scratches and tangling\n\nاسوارة جنزير ذهب عيار 21 فاخرة — أناقة كلاسيكية وقيمة تدوم من مجوهرات القدس.\n\nTimeless 21K gold elegance, crafted from our family to yours at Alquds Jewelry.",
+      "category": "bracelets"
+    },
+    {
+      "color": "Yellow Gold",
       "laborPerGram": 20,
       "taxable": true,
       "name": "21k Gold Heritage Bracelet ",
