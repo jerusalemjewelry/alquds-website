@@ -1,15 +1,15 @@
 {
-  "spotPrice24kOunce": 3595.2,
-  "goldChangePercent": -1.17,
-  "silverPriceOunce": 42.01,
-  "silverChangePercent": -1.73,
-  "platinumPriceOunce": 1385,
-  "platinumChangePercent": -0.65,
-  "lastUpdated": "2026-12-27T18:46:00.512Z",
+  "spotPrice24kOunce": 3608.435,
+  "goldChangePercent": 0.39,
+  "silverPriceOunce": 42.139,
+  "silverChangePercent": 0.54,
+  "platinumPriceOunce": 1384.225,
+  "platinumChangePercent": 0.49,
+  "lastUpdated": "2026-12-28T23:42:52.386Z",
   "gramsPerOunce": 31.104,
-  "openingPriceGold": 3625.62,
+  "openingPriceGold": 3594.25,
   "taxStateCode": "IL",
   "taxPercent": 0,
-  "openingPricePlatinum": 1383.505,
-  "openingPriceSilver": 42.081
+  "openingPricePlatinum": 1377.485,
+  "openingPriceSilver": 41.9145
 }
