@@ -433,6 +433,52 @@ function renderCheckout(cart) {
         input.addEventListener('change', saveCustomerInfo);
     });
 
+    // --- DECLINED PAYMENT ALERT BANNER (Prevents fake confirmation emails & guides customer to check bank SMS) ---
+    function clearPaymentDeclinedBanner() {
+        const existing = document.getElementById('payment-declined-banner');
+        if (existing) existing.remove();
+    }
+
+    function showPaymentDeclinedBanner(extraDetail) {
+        try { localStorage.removeItem('alquds_latest_email_payload'); } catch (e) {}
+        clearPaymentDeclinedBanner();
+
+        const banner = document.createElement('div');
+        banner.id = 'payment-declined-banner';
+        banner.setAttribute('role', 'alert');
+        banner.style.cssText = 'margin: 0 0 22px 0; padding: 20px 22px; border-radius: 10px; background: linear-gradient(135deg, rgba(60, 12, 12, 0.96) 0%, rgba(28, 10, 10, 0.98) 100%); border: 1.5px solid #ef4444; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.22); color: #ffffff; text-align: left; line-height: 1.6;';
+        banner.innerHTML = `
+            <div style="display: flex; align-items: flex-start; gap: 14px;">
+                <div style="font-size: 1.5rem; color: #f87171; flex-shrink: 0; margin-top: 2px;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+                <div style="flex: 1;">
+                    <h4 style="margin: 0 0 8px 0; color: #fca5a5; font-family: var(--font-heading); font-size: 1.15rem; letter-spacing: 0.5px;">
+                        Payment Declined by Your Bank — No Charge Was Made
+                    </h4>
+                    <p style="margin: 0 0 10px 0; color: #f4f4f5; font-size: 0.94rem;">
+                        Your card was <strong>not</strong> charged and your order was <strong>not</strong> placed. Because fine gold and jewelry orders are high-value purchases, banks frequently block them automatically for your protection.
+                    </p>
+                    <div style="background: rgba(0, 0, 0, 0.35); border-left: 3px solid var(--color-gold, #d4af37); padding: 12px 14px; border-radius: 6px; margin-bottom: 10px; font-size: 0.9rem; color: #e4e4e7;">
+                        <strong style="color: var(--color-gold, #d4af37); display: block; margin-bottom: 6px;">How to complete your order right now:</strong>
+                        1. <strong>Check your phone for a text message or fraud alert from your bank</strong> and reply <strong>YES</strong> (or approve it in your banking app), then click Pay again.<br>
+                        2. Or try a different card / PayPal balance.<br>
+                        3. Or call us at <a href="tel:+17082339508" style="color: var(--color-gold, #d4af37); font-weight: 700; text-decoration: underline;">(708) 233-9508</a> to pay via <strong>Zelle &amp; save the 3% card fee</strong>.
+                    </div>
+                    ${extraDetail ? `<p style="margin: 0; font-size: 0.8rem; color: #a1a1aa;">Bank response: ${String(extraDetail).replace(/</g, '&lt;')}</p>` : ''}
+                </div>
+            </div>
+        `;
+
+        const anchor = document.getElementById('applepay-section') || document.getElementById('paypal-button-container');
+        if (anchor && anchor.parentNode) {
+            anchor.parentNode.insertBefore(banner, anchor);
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            alert('Payment Declined by Your Bank: Your card was not charged. Because jewelry purchases are high-value, banks often block them automatically — please check your phone for a text/alert from your bank, approve it, and try again, or call (708) 233-9508 for Zelle.');
+        }
+    }
+
     // --- PAYPAL INTEGRATION ---
     window.forcePayPalRefresh = function () {
         if (!window.paypal) {
@@ -527,10 +573,18 @@ function renderCheckout(cart) {
                 });
             },
             onApprove: function (data, actions) {
+                clearPaymentDeclinedBanner();
                 return actions.order.authorize().then(function (details) {
-                    console.log('PayPal Payment Authorized (Pending Capture):', details);
+                    console.log('PayPal Authorization Response:', details);
                     const authObj = details.purchase_units?.[0]?.payments?.authorizations?.[0];
-                    const orderId = authObj?.id || details.id || Math.floor(100000 + Math.random() * 900000);
+                    const authStatus = String(authObj?.status || '').toUpperCase();
+                    if (!authObj || (authStatus !== 'CREATED' && authStatus !== 'PENDING')) {
+                        const reason = authObj?.processor_response?.response_code || authObj?.status_details?.reason || authStatus || 'DECLINED';
+                        console.warn('PayPal payment declined / not authorized:', reason, details);
+                        showPaymentDeclinedBanner(reason);
+                        return;
+                    }
+                    const orderId = authObj.id || details.id || Math.floor(100000 + Math.random() * 900000);
                     const checkoutData = getCheckoutData();
 
                     const currentCust = saveCustomerInfo();
@@ -597,7 +651,7 @@ function renderCheckout(cart) {
                     });
                 }).catch(function (err) {
                     console.error('PayPal Authorization Error:', err);
-                    alert('Payment Processing Error: ' + (err.message || 'There was an issue processing your payment. Please check your card details and try again.'));
+                    showPaymentDeclinedBanner(err?.message || 'Authorization declined by bank');
                 });
             },
             onError: function (err) {
@@ -743,10 +797,16 @@ function renderCheckout(cart) {
                             body: JSON.stringify({ orderId: createdOrder.id })
                         });
                         const authData = await authRes.json();
-                        if (!authRes.ok) {
-                            throw new Error(authData.error || 'Could not authorize Apple Pay order.');
+                        const authStatus = String(authData.status || '').toUpperCase();
+                        if (!authRes.ok || authData.declined || !authData.approved || (authStatus !== 'CREATED' && authStatus !== 'PENDING')) {
+                            const declineDetail = authData.processorCode || authData.statusReason || authStatus || 'Card declined by bank';
+                            console.warn('Apple Pay authorization declined by bank:', authData);
+                            session.completePayment(window.ApplePaySession.STATUS_FAILURE);
+                            showPaymentDeclinedBanner(declineDetail);
+                            return;
                         }
 
+                        clearPaymentDeclinedBanner();
                         const orderId = authData.authorizationId || createdOrder.id;
                         session.completePayment(window.ApplePaySession.STATUS_SUCCESS);
 
@@ -801,7 +861,7 @@ function renderCheckout(cart) {
                     } catch (err) {
                         console.error('Apple Pay authorization failed:', err);
                         session.completePayment(window.ApplePaySession.STATUS_FAILURE);
-                        alert('Apple Pay Error: ' + (err.message || 'Could not authorize payment. Please try PayPal or another card.'));
+                        showPaymentDeclinedBanner(err?.message || 'Card declined by bank');
                     }
                 };
 

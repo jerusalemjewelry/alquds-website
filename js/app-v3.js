@@ -370,7 +370,7 @@ function injectMiniCart() {
     if (document.getElementById('mini-cart')) return;
 
     // Locate the Cart Link
-    const cartLink = document.querySelector('a[href="cart.html"]');
+    const cartLink = document.querySelector('a[href="/cart.html"], a[href="cart.html"]');
     if (!cartLink) return;
 
     // Only inject if not already wrapped properly (check parent)
