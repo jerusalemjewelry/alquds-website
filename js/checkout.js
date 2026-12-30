@@ -462,8 +462,7 @@ function renderCheckout(cart) {
                     <div style="background: rgba(0, 0, 0, 0.35); border-left: 3px solid var(--color-gold, #d4af37); padding: 12px 14px; border-radius: 6px; margin-bottom: 10px; font-size: 0.9rem; color: #e4e4e7;">
                         <strong style="color: var(--color-gold, #d4af37); display: block; margin-bottom: 6px;">How to complete your order right now:</strong>
                         1. <strong>Check your phone for a text message or fraud alert from your bank</strong> and reply <strong>YES</strong> (or approve it in your banking app), then click Pay again.<br>
-                        2. Or try a different card / PayPal balance.<br>
-                        3. Or call us at <a href="tel:+17082339508" style="color: var(--color-gold, #d4af37); font-weight: 700; text-decoration: underline;">(708) 233-9508</a> to pay via <strong>Zelle &amp; save the 3% card fee</strong>.
+                        2. Or try a different card or PayPal account.
                     </div>
                     ${extraDetail ? `<p style="margin: 0; font-size: 0.8rem; color: #a1a1aa;">Bank response: ${String(extraDetail).replace(/</g, '&lt;')}</p>` : ''}
                 </div>
@@ -475,7 +474,7 @@ function renderCheckout(cart) {
             anchor.parentNode.insertBefore(banner, anchor);
             banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else {
-            alert('Payment Declined by Your Bank: Your card was not charged. Because jewelry purchases are high-value, banks often block them automatically — please check your phone for a text/alert from your bank, approve it, and try again, or call (708) 233-9508 for Zelle.');
+            alert('Payment Declined by Your Bank: Your card was not charged. Because jewelry purchases are high-value, banks often block them automatically — please check your phone for a text/alert from your bank, approve it, and try again, or try another card.');
         }
     }
 
