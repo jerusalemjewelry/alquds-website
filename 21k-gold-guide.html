@@ -340,14 +340,14 @@
     <header class="header-main">
         <div class="container flex justify-between items-center">
             <div class="logo">
-                <a href="index.html" class="text-gold"
+                <a href="/" class="text-gold"
                     style="font-family: var(--font-heading); font-size: 1.8rem; letter-spacing: 1px; white-space: nowrap;">
                     ALQUDS <span class="text-white">JEWELRY</span>
                 </a>
             </div>
 
             <nav class="hidden-mobile" style="white-space: nowrap;">
-                <a href="index.html" class="nav-link">Home</a>
+                <a href="/" class="nav-link">Home</a>
                 <a href="/yellow-gold-jewelry/" class="nav-link">Yellow Gold</a>
                 <a href="/white-gold-jewelry/" class="nav-link">White Gold</a>
                 <a href="/silver-jewelry/" class="nav-link">Silver</a>
@@ -359,15 +359,15 @@
             <div class="header-actions flex gap-4 items-center">
                 <div class="flex items-center bg-white rounded overflow-hidden" style="padding: 1px 5px;">
                     <input type="text" id="site-search" placeholder="Search..."
-                        onkeydown="if(event.key==='Enter') window.location.href='catalog.html?search='+this.value"
+                        onkeydown="if(event.key==='Enter') window.location.href='/catalog.html?search='+encodeURIComponent(this.value)"
                         style="border: none; outline: none; padding: 3px 5px; font-size: 0.8rem; color: #333; width: 110px;">
                     <button
-                        onclick="window.location.href='catalog.html?search='+document.getElementById('site-search').value"
+                        onclick="window.location.href='/catalog.html?search='+encodeURIComponent(document.getElementById('site-search').value)"
                         class="text-gold" style="background: none; border: none; cursor: pointer; padding: 0 5px;">
                         <i class="fa-solid fa-search" style="font-size: 0.8rem;"></i>
                     </button>
                 </div>
-                <a href="cart.html" class="text-white relative">
+                <a href="/cart.html" class="text-white relative">
                     <i class="fa-solid fa-shopping-bag"></i>
                     <span id="cart-count"
                         style="position: absolute; top: -8px; right: -8px; background: var(--color-gold); color: black; font-size: 0.7rem; padding: 2px 5px; border-radius: 50%;">0</span>
