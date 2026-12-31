@@ -198,6 +198,11 @@ function normalizeImageUrl(imgInput) {
 
 
 
+// Ask for a photo at card size instead of full size (cards show at most ~300px, 640 stays sharp on phones)
+function cardImage(src) {
+    return src && src.startsWith('/.netlify/images?url=') && !src.includes('&w=') ? src + '&w=640' : src;
+}
+
 // SEO Helper: Dynamically update title, meta description, Open Graph, and canonical URL
 function updatePageSeo({ title, description, url, image }) {
     if (title) {
@@ -1202,7 +1207,7 @@ function createProductCard(product) {
             <div class="product-card-image-container" ${containerAttrs} style="position: relative; overflow: hidden;">
                 <a href="/product/${encodeURIComponent(product.id)}/" style="display: block;">
                     ${overlayHTML}
-                    <img src="${mainImg}" alt="${product.name}" class="product-image" loading="lazy" onerror="if (this.src.includes('/.netlify/images?url=')) { this.src = decodeURIComponent(this.src.split('?url=')[1]); }">
+                    <img src="${cardImage(mainImg)}" alt="${product.name}" class="product-image" loading="lazy" onerror="if (this.src.includes('/.netlify/images?url=')) { this.src = decodeURIComponent(this.src.split('?url=')[1].split('&')[0]); }">
                 </a>
                 ${sliderControlsHTML}
                 <button ${btnAction} class="${btnClass}">
@@ -1228,7 +1233,7 @@ function createCategoryCard(categoryName, image, parentCat, labelOverride) {
 
     return `
         <div class="category-card-container" onclick="window.location.href='${link}'">
-            <img src="${image}" alt="${display}" class="category-card-image" onerror="this.src='/.netlify/images?url=/assets/placeholder.png'">
+            <img src="${cardImage(image)}" alt="${display}" class="category-card-image" onerror="this.src='/.netlify/images?url=/assets/placeholder.png'">
             <div class="category-card-label">${display}</div>
         </div>
     `;
@@ -1311,7 +1316,7 @@ async function initApp() {
     try {
         // 1. Fetch Data
         // 1. Fetch Data
-        const pricingRes = await fetch('/data/pricing.json?t=' + new Date().getTime());
+        const pricingRes = await fetch('/data/pricing.json');
         pricingConfig = await pricingRes.json();
 
         // Fetch all category files dynamically
@@ -1322,12 +1327,18 @@ async function initApp() {
             'diamonds', 'coins-bullions', 'silver', 'long-necklaces', 'hand-chains', 'pins', 'christian-pendants'
         ];
 
+        // One combined file, rebuilt from data/products/*.json on every publish (scripts/build-products.js).
+        // Saves 24 requests per page. If it is missing or lacks a category, that category's own file is used.
+        const bundle = await fetch('/data/products-all.json')
+            .then(res => res.ok ? res.json() : {})
+            .catch(() => ({}));
+
         const productPromises = categoryFiles.map(cat =>
-            fetch(`/data/products/${cat}.json?t=${new Date().getTime()}`)
+            (bundle[cat] ? Promise.resolve(bundle[cat]) : fetch(`/data/products/${cat}.json`)
                 .then(res => {
                     if (!res.ok) return { products_list: [] };
                     return res.json();
-                })
+                }))
                 .then(data => (data.products_list || []).map(item => ({ ...item, _sourceCategory: cat })))
                 .catch(e => [])
         );
@@ -2676,7 +2687,7 @@ window.flipProductImage = function(btn, dir, event) {
     }
     
     // Update image src
-    img.src = images[currentIndex];
+    img.src = cardImage(images[currentIndex]);
     // Update current index attribute
     container.setAttribute('data-current-index', currentIndex);
     
@@ -2706,7 +2717,7 @@ window.goToProductImage = function(dotEl, targetIndex, event) {
     const images = JSON.parse(decodeURIComponent(imagesStr));
     
     if (targetIndex >= 0 && targetIndex < images.length) {
-        img.src = images[targetIndex];
+        img.src = cardImage(images[targetIndex]);
         container.setAttribute('data-current-index', targetIndex);
         
         const dots = container.querySelectorAll('.prod-slider-dot');

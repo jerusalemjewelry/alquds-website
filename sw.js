@@ -1,29 +1,18 @@
-const STATIC_CACHE_NAME = 'alquds-static-v19'; // Bumped so visitors get the new homepage
+const STATIC_CACHE_NAME = 'alquds-static-v20'; // Bump when core files change
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
-  '/about.html',
   '/cart.html',
   '/catalog.html',
-  '/checkout.html',
-  '/contact.html',
-  '/faq.html',
-  '/shipping.html',
   '/product.html',
-  '/order-confirmation.html',
-  '/contact-success.html',
   '/css/style.css',
   '/js/app-v3.js',
   '/js/home.js',
   '/js/meta-pixel.js',
-  '/js/checkout.js',
-  '/favicon.ico',
-  '/assets/logo.png',
-  '/assets/placeholder.png',
-  '/assets/visa.png'
+  '/assets/placeholder.png'
 ];
 
 // Helper to strip the cache-busting 't' timestamp parameter

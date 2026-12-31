@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/generate-sitemap.js"
+  command = "node scripts/generate-sitemap.js && node scripts/build-products.js"
   publish = "."
   functions = "netlify/functions"
 

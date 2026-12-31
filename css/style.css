@@ -40,7 +40,7 @@ body {
 }
 
 body {
-    background: url('../assets/jerusalem-bg.jpg') no-repeat center center fixed;
+    background: url('/.netlify/images?url=/assets/jerusalem-bg.jpg') no-repeat center center fixed;
     background-size: cover;
     position: relative;
     color: var(--color-text-light);
