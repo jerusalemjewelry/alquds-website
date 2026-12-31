@@ -91,6 +91,8 @@
 .cp-pill:focus-visible, .cp-look:focus-visible, .cp-round:focus-visible, #cp-budget:focus-visible { outline: 2px solid #F2D56F; outline-offset: 3px; }
 
 @media (max-width: 768px) {
+    .header-main .container { flex-direction: row; justify-content: space-between; } /* keeps the logo clear of the search box */
+    .header-actions { top: 26px; right: 14px; }
     .header-main nav { gap: 8px; padding-bottom: 0; }
     .header-main nav a { font-size: 1rem; padding: 8px 15px; }
     .cp-banner { padding-top: 28px; }
