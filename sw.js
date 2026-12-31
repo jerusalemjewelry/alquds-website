@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v20'; // Bump when core files change
+const STATIC_CACHE_NAME = 'alquds-static-v21'; // Bump when core files change
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
