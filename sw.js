@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v18'; // Bumped so visitors get the purchase tracking fix
+const STATIC_CACHE_NAME = 'alquds-static-v19'; // Bumped so visitors get the new homepage
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
@@ -17,6 +17,7 @@ const PRECACHE_ASSETS = [
   '/contact-success.html',
   '/css/style.css',
   '/js/app-v3.js',
+  '/js/home.js',
   '/js/meta-pixel.js',
   '/js/checkout.js',
   '/favicon.ico',

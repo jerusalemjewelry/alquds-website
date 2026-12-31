@@ -1353,9 +1353,11 @@ async function initApp() {
             };
         });
 
-        // 3. Render Home Featured (4 Random Items)
+        // 3. Render Homepage (js/home.js), or 4 random featured items if it isn't loaded
         const featuredGrid = document.getElementById('featured-products-grid');
-        if (featuredGrid) {
+        if (featuredGrid && typeof window.renderHome === 'function') {
+            window.renderHome(products);
+        } else if (featuredGrid) {
             const featured = products.filter(p => p.featured);
             // Get 4 random featured items
             const randomFeatured = getRandomItems(featured, 4);

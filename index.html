@@ -54,7 +54,8 @@
 
     <!-- Preload Critical Images -->
     <link rel="preload" as="image" href="/.netlify/images?url=/assets/logo.png">
-    <link rel="preload" as="image" href="/.netlify/images?url=/assets/jerusalem-bg.jpg">
+    <link rel="preload" as="image" href="/assets/new-year-bg.jpg">
+    <link rel="preload" as="image" href="/assets/new-year-2027.webp">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -599,6 +600,159 @@
             pointer-events: auto;
             transform: translate(-50%, -50%);
         }
+
+        /* ===== Homepage: oval category menu ===== */
+        .header-main .container { flex-wrap: wrap; row-gap: 14px; }
+        .header-main nav {
+            order: 3;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 12px;
+        }
+        .header-main nav a {
+            margin: 0;
+            padding: 9px 24px;
+            font-size: 1.12rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 30px;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .header-main nav a::after { display: none; }
+        .header-main nav a:hover,
+        .header-main nav a.active {
+            color: var(--color-gold);
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.14);
+        }
+
+        /* ===== Homepage: slideshow arrows, dots and New Year slide ===== */
+        .hero { min-height: 640px; }
+        .hero-text-slider-container { min-height: 300px; }
+        .hero-text-slide.low { top: auto; bottom: 0; transform: translate(-50%, 24px); }
+        .hero-text-slide.low.active { transform: translate(-50%, 0); }
+        .hero-text-slide.low h2 { line-height: 1.35; }
+        .hero-year {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 540px;
+            max-width: 80vw;
+            height: auto;
+            transform: translateX(-50%);
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 1s;
+            pointer-events: none;
+        }
+        .hero-bg-slide.active ~ .hero-year { opacity: 0; }
+        .hero-bg-slide.year.active ~ .hero-year { opacity: 1; }
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            margin-top: -24px;
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 50%;
+            background: rgba(5, 5, 5, 0.5);
+            color: var(--color-gold);
+            z-index: 5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hero-arrow:hover { background: var(--color-gold); color: #050505; }
+        .hero-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            z-index: 5;
+        }
+        .hero-dots button { background: none; border: 0; padding: 16px 6px; cursor: pointer; }
+        .hero-dots i { display: block; width: 16px; height: 4px; border-radius: 2px; background: #ffffff80; transition: all 0.3s; }
+        .hero-dots .on i { width: 34px; background: var(--color-gold); }
+
+        /* ===== Homepage: New Arrivals filter and See It Worn ===== */
+        .home-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .home-pill {
+            padding: 13px 28px;
+            border: 1px solid var(--color-gold);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--color-gold);
+            font: 1rem var(--font-body);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .home-pill.small { padding: 9px 20px; font-size: 0.82rem; }
+        .home-pill:hover, .home-pill.on { background: var(--color-gold); color: #050505; box-shadow: var(--shadow-gold); }
+        .home-pill[hidden] { display: none; }
+        .home-pill:focus-visible, .hero-arrow:focus-visible, .hero-dots button:focus-visible,
+        #worn-thumbs button:focus-visible, #home-budget:focus-visible { outline: 2px solid #F2D56F; outline-offset: 3px; }
+        .home-budget { max-width: 460px; margin: 18px auto 28px; text-align: center; }
+        .home-budget b { color: var(--color-gold); font-size: 1.2rem; }
+        #home-budget {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 44px;
+            margin: 0;
+            padding: 0 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            cursor: grab;
+        }
+        #home-budget::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, #AA8C2C, #F2D56F); }
+        #home-budget::-moz-range-track { height: 3px; background: #D4AF37; }
+        #home-budget::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 26px;
+            height: 26px;
+            margin-top: -12px;
+            border-radius: 50%;
+            background: #050505;
+            border: 3px solid #D4AF37;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
+        }
+        #home-budget::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #050505; border: 3px solid #D4AF37; }
+        .home-none { grid-column: 1 / -1; text-align: center; padding: 60px 0; }
+
+        .worn-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--color-dark-gray); border: 1px solid var(--color-gray); }
+        #worn-stage { position: relative; height: 600px; background: #111; overflow: hidden; }
+        #worn-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s; }
+        #worn-stage img.on { opacity: 1; }
+        .worn-side { padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px; text-align: center; }
+        #worn-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+        #worn-thumbs button { padding: 0; border: 1px solid var(--color-gray); background: #111; aspect-ratio: 4 / 5; overflow: hidden; cursor: pointer; transition: all 0.3s; }
+        #worn-thumbs button.on { box-shadow: 0 0 0 2px var(--color-gold); }
+        #worn-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+        #worn-price { color: var(--color-gold); font-weight: 700; font-size: 1.6rem; }
+
+        @media (max-width: 768px) {
+            .header-main nav { gap: 8px; padding-bottom: 0; }
+            .header-main nav a { font-size: 1rem; padding: 8px 15px; }
+            .hero { height: 700px; }
+            .hero-text-slider-container { min-height: 340px; }
+            .hero-arrow { display: none; }
+            .home-pill { padding: 12px 15px; font-size: 0.92rem; }
+            .home-pill.small { padding: 9px 13px; letter-spacing: 0.5px; }
+            #featured-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .worn-card { grid-template-columns: minmax(0, 1fr); }
+            #worn-stage { height: 112vw; }
+            .worn-side { padding: 24px 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-bg-slide, .hero-text-slide, .hero-year, #worn-stage img { transition: none; }
+        }
     </style>
     <meta name="google-site-verification" content="L4IoMkgAA_j-i-fe-LV3rJEXCVqn2kTAJqgFkRHPctQ" />
     <!-- Structured Data for Local Business SEO -->
@@ -764,19 +918,29 @@
     <!-- Hero Section -->
     <section class="hero">
         <!-- Background Slides (Using only your actual store assets) -->
-        <div class="hero-bg-slide active" style="background-image: url('/.netlify/images?url=/assets/jerusalem-bg.jpg');"></div>
+        <div class="hero-bg-slide year active" style="background-image: url('/assets/new-year-bg.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('/.netlify/images?url=/assets/jerusalem-bg.jpg');"></div>
         <div class="hero-bg-slide" style="background-image: url('/.netlify/images?url=/assets/hero_banner.png');"></div>
         <div class="hero-bg-slide" style="background-image: url('/.netlify/images?url=/assets/map-bg.png');"></div>
         <div class="hero-bg-slide" style="background-image: url('/.netlify/images?url=/assets/socials-bg.png');"></div>
         
         <!-- Global Dark Overlay -->
         <div class="hero-overlay"></div>
+        <img class="hero-year" src="/assets/new-year-2027.webp" width="1200" height="480" alt="2027 in gold numbers hanging from gold chains">
         
         <!-- Fixed Content Container -->
         <div class="hero-content">
             <div class="hero-text-slider-container">
-                <!-- Text Slide 1 (Active) -->
-                <div class="hero-text-slide active">
+                <!-- New Year slide (to remove it: delete this block, the "year" background slide and the hero-year image) -->
+                <div class="hero-text-slide low active">
+                    <h2 class="hero-title" style="margin-bottom: 20px;">Happy New Year</h2>
+                    <p class="hero-subtitle interactive-text"
+                        style="max-width: 900px; margin: 0 auto 30px auto; font-style: italic;">
+                        "From our family to yours, may 2027 shine as bright as gold."
+                    </p>
+                </div>
+                <!-- Text Slide 1 -->
+                <div class="hero-text-slide">
                     <h1 class="hero-title" style="margin-bottom: 20px;">Welcome to Alquds Jewelry</h1>
                     <p class="hero-subtitle interactive-text"
                         style="max-width: 900px; margin: 0 auto 30px auto; font-style: italic;">
@@ -834,6 +998,9 @@
                 </a>
             </div>
         </div>
+        <button type="button" class="hero-arrow" id="hero-prev" style="left: 24px;" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="hero-arrow" id="hero-next" style="right: 24px;" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="hero-dots" id="hero-dots"></div>
     </section>
 
     <!-- Categories Highlight -->
@@ -876,9 +1043,51 @@
             <p class="text-muted">Handpicked luxury for the finest occasions.</p>
         </div>
 
-        <div id="featured-products-grid" class="grid grid-cols-4">
+        <div class="home-pills">
+            <button type="button" class="home-pill on" data-kind="all" aria-pressed="true">All</button>
+            <button type="button" class="home-pill" data-kind="neck" aria-pressed="false">Necklaces</button>
+            <button type="button" class="home-pill" data-kind="wrist" aria-pressed="false">Bracelets</button>
+            <button type="button" class="home-pill" data-kind="ear" aria-pressed="false">Earrings</button>
+            <button type="button" class="home-pill" data-kind="pend" aria-pressed="false">Pendants</button>
+        </div>
+        <div class="home-budget">
+            <label for="home-budget">Showing <b id="home-budget-label">lightest pieces first</b></label>
+            <input id="home-budget" type="range" min="0" max="100" value="0" autocomplete="off">
+            <p class="text-muted" style="font-size: 0.9rem;">Slide to set your budget</p>
+        </div>
+
+        <div id="featured-products-grid" class="grid grid-cols-4" aria-live="polite">
             <!-- JS will populate this -->
             <p class="text-center text-white">Loading luxurious items...</p>
+        </div>
+    </section>
+
+    <!-- See It Worn (filled by /js/home.js) -->
+    <section class="container scroll-reveal" id="see-it-worn" style="padding-bottom: 40px;" hidden>
+        <div class="text-center mb-5">
+            <h2>See It Worn</h2>
+            <p class="text-muted">Our lightest pieces first. Tap one to see how it looks on.</p>
+        </div>
+        <div class="worn-card">
+            <div id="worn-stage"></div>
+            <div class="worn-side">
+                <div class="home-pills" style="gap: 8px;">
+                    <button type="button" class="home-pill small" data-spot="neck">Neck</button>
+                    <button type="button" class="home-pill small" data-spot="hand">Hand</button>
+                    <button type="button" class="home-pill small" data-spot="wrist">Wrist</button>
+                    <button type="button" class="home-pill small" data-spot="waist">Waist</button>
+                </div>
+                <div id="worn-thumbs"></div>
+                <div aria-live="polite">
+                    <div id="worn-meta" class="text-muted" style="font-size: 0.85rem; margin-bottom: 8px;"></div>
+                    <h3 style="font-size: 1.4rem; margin-bottom: 5px;"><a id="worn-name" class="text-white" href="/yellow-gold-jewelry/"></a></h3>
+                    <div id="worn-price"></div>
+                </div>
+                <div class="home-pills" style="gap: 16px;">
+                    <button type="button" class="btn btn-primary" id="worn-add">Add to Bag</button>
+                    <a class="btn" id="worn-ask" href="https://wa.me/17089855310" target="_blank" rel="noopener">Ask on WhatsApp</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1015,6 +1224,7 @@
             });
         }
     </script>
+    <script src="/js/home.js"></script>
     <script src="/js/app-v3.js"></script>
 
     <script>
@@ -1189,19 +1399,31 @@
         const bgSlides = document.querySelectorAll('.hero-bg-slide');
         const textSlides = document.querySelectorAll('.hero-text-slide');
         if (bgSlides.length > 0 && textSlides.length > 0) {
+            const dots = document.getElementById('hero-dots');
+            const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
             let currentSlide = 0;
-            setInterval(() => {
-                // Fade out current slide
-                bgSlides[currentSlide].classList.remove('active');
-                textSlides[currentSlide].classList.remove('active');
-                
-                // Increment index
-                currentSlide = (currentSlide + 1) % bgSlides.length;
-                
-                // Fade in next slide
-                bgSlides[currentSlide].classList.add('active');
-                textSlides[currentSlide].classList.add('active');
-            }, 6000); // 6 seconds per slide
+            let held = false; // stop auto-play once the visitor picks a slide
+
+            function showSlide(n) {
+                currentSlide = (n + bgSlides.length) % bgSlides.length;
+                bgSlides.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
+                textSlides.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
+                [...dots.children].forEach((el, i) => el.classList.toggle('on', i === currentSlide));
+            }
+            function pickSlide(n) { held = true; showSlide(n); }
+
+            bgSlides.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', 'Show slide ' + (i + 1));
+                b.appendChild(document.createElement('i'));
+                b.addEventListener('click', () => pickSlide(i));
+                dots.appendChild(b);
+            });
+            document.getElementById('hero-prev').addEventListener('click', () => pickSlide(currentSlide - 1));
+            document.getElementById('hero-next').addEventListener('click', () => pickSlide(currentSlide + 1));
+            showSlide(0);
+            setInterval(() => { if (!held && !calm.matches) showSlide(currentSlide + 1); }, 6000); // 6 seconds per slide
         }
 
         // Scroll Reveal Animations
