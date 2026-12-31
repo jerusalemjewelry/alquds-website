@@ -200,7 +200,7 @@
       "featured": true,
       "karat": 21,
       "outOfStock": false,
-      "isDynamic": false,
+      "isDynamic": true,
       "marginPercent": 0,
       "weight": "18.65",
       "id": "LN40",
