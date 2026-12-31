@@ -1228,12 +1228,10 @@
     <script src="/js/app-v3.js"></script>
 
     <script>
-        // Load Live Metal Prices from pricing.json
+        // Show the metal prices (window.loadPricing is in js/app-v3.js)
         async function loadMetalPrices() {
             try {
-                // Add timestamp to bust cache
-                const response = await fetch('/data/pricing.json');
-                const data = await response.json();
+                const data = await (window.loadPricing ? window.loadPricing() : fetch('/data/pricing.json').then(res => res.json()));
 
                 // Format prices
                 const goldPrice = `$${data.spotPrice24kOunce?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || 'N/A'}/oz`;
