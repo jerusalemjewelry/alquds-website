@@ -64,6 +64,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/catalog-plus.css">
     <style>
         /* Fallback CSS for Price Slider */
         .price-filter-container {
@@ -189,7 +190,15 @@
         </div>
     </header>
 
-    <div class="container" style="padding: 40px 20px; display: flex; gap: 30px;">
+    <!-- Category banner (filled by /js/catalog-plus.js) -->
+    <section class="cp-banner">
+        <div id="cp-crumb" class="cp-crumb"></div>
+        <h1 id="cp-title"></h1>
+        <div id="cp-count" class="cp-count"></div>
+        <nav id="cp-collections" class="cp-row" aria-label="Collections" hidden></nav>
+    </section>
+
+    <div class="container" style="padding: 20px 20px 40px; display: flex; gap: 30px;">
         <!-- Left Filter Sidebar -->
         <aside style="width: 250px; flex-shrink: 0;">
             <div class="price-filter-container">
@@ -217,7 +226,13 @@
 
         <!-- Main Grid -->
         <main style="flex-grow: 1;">
+            <div id="cp-phone" class="cp-phone" hidden>
+                <label for="cp-budget">Showing <b id="cp-budget-label">any budget</b></label>
+                <input id="cp-budget" type="range" min="0" max="100" value="100" autocomplete="off">
+                <div id="cp-karats" class="cp-karats"></div>
+            </div>
             <div class="catalog-header-bar">
+                <span id="cp-showing" class="cp-showing" aria-live="polite"></span>
                 <h2 id="page-title" class="text-center">All Collections</h2>
                 <div class="sort-by-container">
                     <label for="catalog-sort-select" class="sort-by-label"><i class="fa-solid fa-arrow-down-short-wide" style="color: var(--color-gold); margin-right: 4px;"></i> Sort By:</label>
@@ -242,6 +257,7 @@
     </footer>
 
     <script src="/js/app-v3.js"></script>
+    <script src="/js/catalog-plus.js"></script>
     <script>
         // Main initialization is handled in app-v3.js
         console.log('Catalog loaded.');
