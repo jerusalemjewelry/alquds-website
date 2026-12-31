@@ -5,6 +5,7 @@ import saved from '../../data/pricing.json';
 
 const UPDATE_HOUR = 8; // 8 AM in Chicago, summer and winter
 const RETRY_MS = 50 * 60 * 1000; // after a failed update, wait before asking goldapi.io again (free monthly limit)
+const NO_KEY = 'GOLD_API_KEY is not set in Netlify';
 const MAX_JUMP = 0.25; // refuse a price more than 25% away from the last one
 
 export const METALS = [
@@ -26,6 +27,7 @@ export function lastUpdateTime(now) {
 
 export function isDue(bot, now) {
   if (bot?.updatedAt && Date.parse(bot.updatedAt) >= lastUpdateTime(now)) return false;
+  if (bot?.error === NO_KEY) return true; // goldapi.io was never asked, so no need to wait
   return !(bot?.failedAt && now - Date.parse(bot.failedAt) < RETRY_MS);
 }
 
@@ -45,7 +47,7 @@ export function merge(file, bot) {
 }
 
 export async function fetchPrices(previous, key, get = fetch) {
-  if (!key) throw new Error('GOLD_API_KEY is not set in Netlify');
+  if (!key) throw new Error(NO_KEY);
   const prices = {};
   await Promise.all(METALS.map(async (m) => {
     const res = await get(`https://www.goldapi.io/api/${m.symbol}/USD`, {
