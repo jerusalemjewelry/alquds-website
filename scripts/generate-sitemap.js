@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { calculatePrice } = require('./price-calc');
 
 const DOMAIN = 'https://alqudsjewelry.com';
 const ROOT_DIR = path.join(__dirname, '..');
@@ -55,44 +56,10 @@ function cleanImageUrl(rawUrl) {
     return `${DOMAIN}${encodedPath}`;
 }
 
-function calculatePrice(item, config) {
-    if (item.weight === 'Varies' || item.weight === 'N/A' || !item.isDynamic) {
-        return Number(item.fixedPrice) || 0;
-    }
-
-    const gramsPerOunce = config.gramsPerOunce || 31.1035;
-
-    if (item.category === 'coins-bullions') {
-        let spotPrice = config.spotPrice24kOunce || 0;
-        let purityFactor = 1;
-
-        if (item.metal === 'Silver') {
-            spotPrice = config.silverPriceOunce || 0;
-        } else if (item.metal === 'Platinum') {
-            spotPrice = config.platinumPriceOunce || 0;
-        } else {
-            const karat = Number(item.karat) || 24;
-            purityFactor = karat / 24;
-        }
-
-        const premium = Number(item.premium) || 0;
-        const weightVal = parseFloat(item.weight) || 0;
-        const adjustedSpot = spotPrice * purityFactor;
-        const baseValue = item.unit === 'oz'
-            ? adjustedSpot * weightVal
-            : (adjustedSpot / gramsPerOunce) * weightVal;
-
-        return Math.ceil(baseValue + premium);
-    }
-
-    const karat = Number(item.karat) || 21;
-    const purityFactor = karat / 24;
-    const rawPricePerGram = ((config.spotPrice24kOunce || 0) / gramsPerOunce) * purityFactor;
-    const priceWithMargin = rawPricePerGram * (1 + ((Number(item.marginPercent) || 0) / 100));
-    const priceWithLabor = priceWithMargin + (Number(item.laborPerGram) || 0);
-    const finalPrice = priceWithLabor * (parseFloat(item.weight) || 0);
-
-    return Math.ceil(finalPrice);
+// Only what calculatePrice needs, so the live feed can re-price an item later
+function priceInputs(p) {
+    const { weight, isDynamic, fixedPrice, category, metal, karat, premium, unit, marginPercent, laborPerGram } = p;
+    return { weight, isDynamic, fixedPrice, category, metal, karat, premium, unit, marginPercent, laborPerGram };
 }
 
 // Load live pricing config
@@ -213,6 +180,7 @@ if (fs.existsSync(DATA_DIR)) {
                     additionalImgs,
                     availability: product.outOfStock === true ? 'out_of_stock' : 'in_stock',
                     price: `${price.toFixed(2)} USD`,
+                    priceFrom: priceInputs(product),
                     productType
                 });
             });
@@ -250,6 +218,9 @@ sitemapXml += `</urlset>\n`;
 fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
 // Write google-shopping.xml (compatible with BOTH Google Merchant Center & Meta Commerce Manager)
+// feedParts keeps the same XML with each price left open, for netlify/functions/shopping-feed.mjs
+const feedParts = [];
+let feedWritten = '';
 let feedXml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
 feedXml += `<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n`;
 feedXml += `  <channel>\n`;
@@ -268,7 +239,10 @@ feedItems.forEach(item => {
         feedXml += `      <g:additional_image_link>${escapeXml(img)}</g:additional_image_link>\n`;
     });
     feedXml += `      <g:availability>${item.availability}</g:availability>\n`;
-    feedXml += `      <g:price>${escapeXml(item.price)}</g:price>\n`;
+    feedXml += `      <g:price>`;
+    feedParts.push(feedXml, item.priceFrom);
+    feedWritten += feedXml + escapeXml(item.price);
+    feedXml = `</g:price>\n`;
     feedXml += `      <g:brand>Alquds Jewelry</g:brand>\n`;
     feedXml += `      <g:condition>new</g:condition>\n`;
     feedXml += `      <g:mpn>${escapeXml(item.id)}</g:mpn>\n`;
@@ -281,6 +255,9 @@ feedItems.forEach(item => {
 feedXml += `  </channel>\n`;
 feedXml += `</rss>\n`;
 
-fs.writeFileSync(path.join(ROOT_DIR, 'google-shopping.xml'), feedXml, 'utf8');
+feedParts.push(feedXml);
+feedWritten += feedXml;
+fs.writeFileSync(path.join(ROOT_DIR, 'google-shopping.xml'), feedWritten, 'utf8');
+fs.writeFileSync(path.join(ROOT_DIR, 'data', 'feed-parts.json'), JSON.stringify(feedParts), 'utf8');
 
 console.log(`Generated sitemap.xml (${urls.length} URLs, ${totalSitemapImages} images) and google-shopping.xml (${feedItems.length} products)!`);

@@ -152,6 +152,20 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
 let cart = JSON.parse(localStorage.getItem('alquds_cart')) || [];
 let products = [];
 let pricingConfig = {};
+
+// Prices from the morning price bot (netlify/functions/live-prices.mjs), asked for once per page.
+// If the bot can't be reached, the last prices saved in data/pricing.json are used.
+let pricingPromise;
+window.loadPricing = () => pricingPromise = pricingPromise || fetch('/data/live-prices.json')
+    .then(res => {
+        if (!res.ok) throw new Error('Live prices: ' + res.status);
+        return res.json();
+    })
+    .then(data => {
+        if (!(data.spotPrice24kOunce > 0)) throw new Error('Live prices: no gold price');
+        return data;
+    })
+    .catch(() => fetch('/data/pricing.json').then(res => res.json()));
 let minPriceFilter = 0;
 let maxPriceFilter = 100000;
 
@@ -1316,8 +1330,7 @@ async function initApp() {
     try {
         // 1. Fetch Data
         // 1. Fetch Data
-        const pricingRes = await fetch('/data/pricing.json');
-        pricingConfig = await pricingRes.json();
+        pricingConfig = await window.loadPricing();
 
         // Fetch all category files dynamically
         const categoryFiles = [

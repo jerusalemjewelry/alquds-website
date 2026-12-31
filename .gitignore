@@ -1,2 +1,8 @@
 # Made on every publish by scripts/build-products.js
 data/products-all.json
+
+# Made on every publish by scripts/generate-sitemap.js
+data/feed-parts.json
+google-shopping.xml
+
+node_modules/

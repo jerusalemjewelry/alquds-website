@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v21'; // Bump when core files change
+const STATIC_CACHE_NAME = 'alquds-static-v22'; // Bump when core files change
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
@@ -100,6 +100,21 @@ self.addEventListener('fetch', (event) => {
           });
         });
       })
+    );
+    return;
+  }
+
+  // Metal prices set what an order costs, so always ask for the current ones; use the saved copy only offline
+  if (requestUrl.pathname === '/data/live-prices.json') {
+    event.respondWith(
+      caches.open(DATA_CACHE_NAME).then((cache) =>
+        fetch(event.request).then((networkResponse) => {
+          if (networkResponse.status === 200) {
+            cache.put(cleanUrl, networkResponse.clone());
+          }
+          return networkResponse;
+        }).catch(() => cache.match(cleanUrl).then((cached) => cached || Response.error()))
+      )
     );
     return;
   }
