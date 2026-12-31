@@ -205,7 +205,7 @@
         const list = currentFilteredProducts, p = list[at];
         const img = new Image();
         img.alt = p.name;
-        img.src = p.image; // same file the card uses, so nothing extra to download
+        img.src = cardImage(p.image); // same file the card uses, so nothing extra to download
         dialog.querySelector('.cp-photo').replaceChildren(img);
         const card = grid.querySelectorAll('.product-card')[at];
         $('#cp-meta').textContent = card ? card.querySelector('.product-meta').textContent.replace(/\s+/g, ' ').trim() : p.id;
