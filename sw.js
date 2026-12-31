@@ -1,4 +1,4 @@
-const STATIC_CACHE_NAME = 'alquds-static-v17'; // Bumped version for declined payment alert & search bar fix
+const STATIC_CACHE_NAME = 'alquds-static-v18'; // Bumped so visitors get the purchase tracking fix
 const IMAGE_CACHE_NAME = 'alquds-images-v4';
 const DATA_CACHE_NAME = 'alquds-data-v6';
 
